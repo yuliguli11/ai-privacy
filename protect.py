@@ -7,6 +7,7 @@ Inspired by Glaze (style-protection) and Nightshade (data-poisoning) research.
 """
 
 import io
+import numpy as np
 import torch
 import torch.nn as nn
 import torchvision.models as models
@@ -108,6 +109,13 @@ def protect_image(
     with torch.no_grad():
         feats_orig = _extract_features(model, x_orig)
 
+    # Valid pixel range expressed in normalised space (avoids any PIL/numpy roundtrip
+    # inside the loop, which is what caused "Numpy is not available" on some setups).
+    lo = torch.tensor([(0 - m) / s for m, s in zip(_MEAN, _STD)],
+                      device=_device).view(1, 3, 1, 1)
+    hi = torch.tensor([(1 - m) / s for m, s in zip(_MEAN, _STD)],
+                      device=_device).view(1, 3, 1, 1)
+
     # Start from a slightly noisy copy
     delta = torch.empty_like(x_orig).uniform_(-epsilon, epsilon)
     delta.requires_grad_(True)
@@ -127,20 +135,22 @@ def protect_image(
         with torch.no_grad():
             delta.data = delta.data - alpha * delta.grad.sign()
             delta.data = delta.data.clamp(-epsilon, epsilon)
-            # Keep pixel values in normalised valid range
-            x_clamp = (x_orig + delta).squeeze(0)
-            x_clamp = _from_tensor(x_clamp).clamp(0, 1)
-            x_back  = _to_tensor(T.ToPILImage()(x_clamp).convert("RGB")).unsqueeze(0).to(_device)
-            delta.data = x_back - x_orig
+            # Clamp so x_orig + delta stays within valid normalised pixel range
+            delta.data = (x_orig + delta.data).clamp(lo, hi) - x_orig
 
         delta.grad.zero_()
 
-    # --- reconstruct final image ---
+    # --- reconstruct final image (pure numpy, no torchvision ToPILImage) ---
     with torch.no_grad():
-        x_protected = (x_orig + delta).squeeze(0)
-        x_protected = _from_tensor(x_protected).clamp(0, 1)
+        x_out = (x_orig + delta).squeeze(0).cpu()          # (3, H, W) normalised
+        # Denormalise to [0, 1]
+        mean_t = torch.tensor(_MEAN).view(3, 1, 1)
+        std_t  = torch.tensor(_STD).view(3, 1, 1)
+        x_01 = (x_out * std_t + mean_t).clamp(0, 1)
+        # (3, H, W) float → (H, W, 3) uint8 → PIL
+        arr = (x_01.permute(1, 2, 0).numpy() * 255).astype(np.uint8)
 
-    out_img = T.ToPILImage()(x_protected.cpu())
+    out_img = Image.fromarray(arr, mode="RGB")
 
     # Resize back to original dimensions if we downscaled
     if out_img.size != original_size:
