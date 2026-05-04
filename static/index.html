@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Shield – Protect Your Images</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>AI Shield</span>
+    </div>
+    <p class="tagline">Protect your photos from AI training & style replication</p>
+  </header>
+
+  <main>
+    <!-- How it works -->
+    <section class="how-it-works">
+      <div class="pill">How it works</div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3>Upload</h3>
+          <p>Drop any photo — portrait, artwork, or illustration.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3>Protect</h3>
+          <p>We add imperceptible adversarial noise that confuses AI feature extractors.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3>Share</h3>
+          <p>Download your protected image and post it anywhere — it looks identical to you.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upload zone -->
+    <section class="upload-section">
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop image here or click to browse">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <div class="drop-content" id="dropContent">
+          <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <p class="drop-label">Drag &amp; drop your image here</p>
+          <p class="drop-sub">or <span class="browse-link">browse to upload</span></p>
+          <p class="drop-formats">PNG · JPG · WEBP · up to 20 MB</p>
+        </div>
+      </div>
+
+      <!-- Strength selector -->
+      <div class="controls" id="controls" hidden>
+        <label class="control-label">Protection strength</label>
+        <div class="strength-buttons">
+          <button class="strength-btn" data-value="subtle">
+            <span class="strength-name">Subtle</span>
+            <span class="strength-desc">Least visible, lighter protection</span>
+          </button>
+          <button class="strength-btn active" data-value="balanced">
+            <span class="strength-name">Balanced</span>
+            <span class="strength-desc">Recommended for most photos</span>
+          </button>
+          <button class="strength-btn" data-value="strong">
+            <span class="strength-name">Strong</span>
+            <span class="strength-desc">Maximum protection, faint noise</span>
+          </button>
+        </div>
+
+        <button id="protectBtn" class="protect-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Protect Image
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section id="progressSection" class="progress-section" hidden>
+      <div class="spinner"></div>
+      <p class="progress-label" id="progressLabel">Applying adversarial protection…</p>
+      <p class="progress-sub">This may take 15–60 seconds depending on image size.</p>
+    </section>
+
+    <!-- Result -->
+    <section id="resultSection" class="result-section" hidden>
+      <h2>Your image is protected</h2>
+      <p class="result-sub">The images look identical — but AI models can't reliably train on or replicate the protected version.</p>
+
+      <div class="compare-wrapper">
+        <div class="compare-col">
+          <p class="compare-label">Original</p>
+          <img id="originalPreview" class="preview-img" alt="Original image" />
+        </div>
+        <div class="compare-divider">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+        <div class="compare-col">
+          <p class="compare-label">
+            Protected
+            <span class="badge">AI-Shielded</span>
+          </p>
+          <img id="protectedPreview" class="preview-img" alt="Protected image" />
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <a id="downloadBtn" class="download-btn" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Protected Image
+        </a>
+        <button id="tryAnotherBtn" class="secondary-btn">Protect another image</button>
+      </div>
+    </section>
+
+    <!-- Error -->
+    <div id="errorBanner" class="error-banner" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="errorMsg">Something went wrong.</span>
+    </div>
+  </main>
+
+  <footer>
+    <p>Images are processed locally on the server and never stored. &nbsp;|&nbsp; Inspired by <a href="https://nightshade.cs.uchicago.edu/" target="_blank" rel="noopener">Nightshade</a> &amp; <a href="https://glaze.cs.uchicago.edu/" target="_blank" rel="noopener">Glaze</a> research.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
