@@ -1,0 +1,10 @@
+{
+  "seed": 20261115,
+  "model": "EleutherAI/pythia-70m",
+  "dotlet_repo": "https://github.com/yuliguli11/dotlet",
+  "dotlet_commit": "7dff85bfcc9c78b6c40192361cad6278a055a0a5",
+  "flag_rule": "A collection is flagged only on Dotlet's STRONG verdict for its primary score (Min-K%).",
+  "collection_sizes": [100, 1000],
+  "collection_trials": {"100": 200, "1000": 20},
+  "workers": 4
+}

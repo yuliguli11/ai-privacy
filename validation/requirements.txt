@@ -1,0 +1,7 @@
+# Versions the harness self-tests were run with (Python 3.13).
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+pytest==9.2.0
+# torch, transformers and the dataset loader will be pinned here once the
+# model and data downloads have been run and verified.
