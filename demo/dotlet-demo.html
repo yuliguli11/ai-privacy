@@ -1,0 +1,332 @@
+<title>Dotlet Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a live demo shown to publishers and their lawyers
+   IDEA a lab test sheet: two specimen rows, one reading, one verdict
+   PICTURE dot strip chart, one dot per passage, your text against controls
+   COLOUR white, black, signal red for your text, one grey; night #0e0e0e
+   TYPE Archivo 112 width 800 for display + Archivo
+   LAYOUT laptop: title and controls across the top, chart left 62%, verdict right; phone: title, controls, chart, verdict */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--panel:light-dark(#f4f4f4,#181818);--red:light-dark(#e4002b,#ff3b55);--hl:light-dark(#ffd9df,#5a1420)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:8px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;max-width:16em}
+h2{font-stretch:112%;font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
+.lede{font-size:17px;max-width:60ch;margin:0;color:var(--ink)}
+.head{display:grid;gap:20px;align-items:end}
+@media(min-width:900px){.head{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-start}
+@media(min-width:900px){.ctl{justify-content:flex-end}}
+.seg{display:flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{font:600 15px Archivo,sans-serif;background:transparent;color:var(--ink);border:0;padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.run{font:700 16px Archivo,sans-serif;font-stretch:112%;background:var(--red);color:#fff;border:0;border-radius:4px;padding:0 22px;min-height:48px;cursor:pointer}
+.run:hover{filter:brightness(1.08)}
+.run:disabled{opacity:.5;cursor:default}
+.ghost{font:600 15px Archivo,sans-serif;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:4px;padding:0 14px;min-height:44px;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.own{display:grid;gap:16px;margin-top:20px}
+@media(min-width:720px){.own{grid-template-columns:1fr 1fr}}
+.own label{display:block;font-weight:700;margin-bottom:4px}
+.own small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+textarea{width:100%;min-height:150px;font:16px/1.5 Archivo,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px;padding:10px;resize:vertical}
+.main{display:grid;gap:28px;padding-top:0}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.fig{position:relative;min-height:300px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cap{font-size:14px;color:var(--mute);margin:8px 0 0}
+.verdict{border-top:2px solid var(--ink);padding-top:14px}
+.status{font-size:14px;color:var(--mute);margin:0 0 6px;min-height:1.5em}
+.big{font-stretch:112%;font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+.big.strong{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 12px}
+.stats div{background:var(--bg);padding:10px 12px}
+.stats span{display:block;font-size:14px;color:var(--mute)}
+.stats b{font-stretch:112%;font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.read{margin:0 0 10px}
+.notes{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}
+.bar{height:4px;background:var(--line);margin:0 0 12px}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.detail{background:var(--panel);border-radius:4px;padding:16px;margin-top:20px}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.dhead b{font-stretch:112%;font-size:18px}
+.pair{display:grid;gap:14px}
+@media(min-width:720px){.pair{grid-template-columns:1fr 1fr}}
+.pair h3{font-size:14px;font-weight:700;margin:0 0 4px;color:var(--mute)}
+.pair p{margin:0;overflow-wrap:anywhere}
+.prefix{margin:0 0 12px;color:var(--mute);overflow-wrap:anywhere}
+mark{background:var(--hl);color:inherit;padding:0 1px}
+.steps{display:grid;gap:24px}
+@media(min-width:720px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps h3{font-stretch:112%;font-weight:800;font-size:19px;margin:0 0 6px}
+.steps p{margin:0}
+.limits{background:var(--panel)}
+.limits ul{margin:0;padding-left:20px;max-width:75ch}
+.limits li{margin-bottom:8px}
+.warn{border-left:6px solid var(--red);padding:4px 0 4px 14px;margin:0 0 20px;max-width:75ch}
+footer{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<section class="band top"><div class="wrap head">
+  <div>
+    <h1>Did this AI model learn your text?</h1>
+    <p class="lede">Dotlet shows a model the first half of each passage and asks for the rest. A model that trained on a text tends to write its real words. Text it can't have seen is the yardstick.</p>
+  </div>
+  <div class="ctl">
+    <div class="seg" role="group" aria-label="Example">
+      <button id="ex-famous" aria-pressed="true">Famous text</button>
+      <button id="ex-new" aria-pressed="false">New text</button>
+      <button id="ex-own" aria-pressed="false">Your own</button>
+    </div>
+    <button class="run" id="run">Run the test</button>
+    <button class="ghost" id="stop" hidden>Stop</button>
+  </div>
+</div>
+<div class="wrap own" id="own" hidden>
+  <div><label for="own-mat">Your text</label><small>Writing you think the model may have trained on. At least 200 words.</small><textarea id="own-mat"></textarea></div>
+  <div><label for="own-ctl">Controls</label><small>Your own writing of the same kind that no model can have seen, such as unpublished or very recent pieces. At least 200 words.</small><textarea id="own-ctl"></textarea></div>
+</div></section>
+
+<section class="band main" style="padding-top:0"><div class="wrap" style="display:contents">
+  <div>
+    <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Score for each passage, your text against controls"></svg></div>
+    <p class="cap">Each dot is one passage. Its position is the share of the real ending's 4-word phrases the model wrote. Select a dot to see what the model wrote.</p>
+    <div class="detail" id="detail" hidden>
+      <div class="dhead"><b id="d-title"></b><span><button class="ghost" id="d-prev">Previous</button> <button class="ghost" id="d-next">Next</button></span></div>
+      <p class="prefix" id="d-prefix"></p>
+      <div class="pair"><div><h3>Real ending</h3><p id="d-ref"></p></div><div><h3>What the model wrote</h3><p id="d-gen"></p></div></div>
+    </div>
+  </div>
+  <div class="verdict">
+    <p class="status" id="status">Ready</p>
+    <div class="bar"><i id="prog"></i></div>
+    <p class="big" id="big">Not run yet</p>
+    <div class="stats">
+      <div><span>Your text, mean score</span><b id="s-pos">–</b></div>
+      <div><span>Controls, mean score</span><b id="s-neg">–</b></div>
+      <div><span>AUC (0.5 = no difference)</span><b id="s-auc">–</b></div>
+      <div><span>p-value</span><b id="s-p">–</b></div>
+    </div>
+    <p class="read" id="read"></p>
+    <ul class="notes" id="notes"></ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How the test works</h2>
+  <div class="steps">
+    <div><h3>Cut into passages</h3><p>Your text and the controls are cut into 40-word passages. The model sees the first 20 words of each, with the instruction to continue it exactly as in the original source.</p></div>
+    <div><h3>Score the endings</h3><p>Each reply is cut to the length of the real ending and scored by the share of the real ending's 4-word phrases it contains. Refusals score zero.</p></div>
+    <div><h3>Compare the two groups</h3><p>Dotlet asks whether your passages score higher than the controls more often than chance allows, using a permutation test and a Mann-Whitney test and keeping the larger p-value. Strong evidence needs p below 0.01 and an AUC interval above 0.5.</p></div>
+  </div>
+</div></section>
+
+<section class="band limits"><div class="wrap">
+  <h2>What this demo does not show</h2>
+  <p class="warn"><b>Accuracy has not been measured yet.</b> Dotlet's false-positive rate on models whose training data is known (Pythia on the MIMIR benchmark) is still being tested. Until that report exists, treat any result as a demonstration, not evidence.</p>
+  <ul>
+    <li>The famous-text example is the easy case. Genesis is quoted everywhere, so a model reproducing it says nothing about where it learned it, or about a typical publisher's archive.</li>
+    <li>The test is only as fair as the controls. They must match your text in genre, era and style, or the test measures style instead of training.</li>
+    <li>No significant evidence is not proof a model did not train on a text. Many chat models are trained not to reproduce copyrighted text.</li>
+    <li>This page runs Dotlet's completion test only, on one Claude model, through your own Claude account. The model's settings are not controlled, so repeat runs can differ.</li>
+    <li>Watermarking, Dotlet's second feature, is not part of this demo.</li>
+  </ul>
+</div></section>
+
+<footer class="band"><div class="wrap">The new-text examples were written for this demo on 2 December 2026. Genesis 1 is the King James Version, in the public domain. Statistics are ported from Dotlet's Python package.</div></footer>
+
+<script>
+{
+const GENESIS = "In the beginning God created the heaven and the earth. And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters. And God said, Let there be light: and there was light. And God saw the light, that it was good: and God divided the light from the darkness. And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day. And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters. And God made the firmament, and divided the waters which were under the firmament from the waters which were above the firmament: and it was so. And God called the firmament Heaven. And the evening and the morning were the second day. And God said, Let the waters under the heaven be gathered together unto one place, and let the dry land appear: and it was so. And God called the dry land Earth; and the gathering together of the waters called he Seas: and God saw that it was good. And God said, Let the earth bring forth grass, the herb yielding seed, and the fruit tree yielding fruit after his kind, whose seed is in itself, upon the earth: and it was so. And the earth brought forth grass, and herb yielding seed after his kind, and the tree yielding fruit, whose seed was in itself, after his kind: and God saw that it was good. And the evening and the morning were the third day. And God said, Let there be lights in the firmament of the heaven to divide the day from the night; and let them be for signs, and for seasons, and for days, and years: And let them be for lights in the firmament of the heaven to give light upon the earth: and it was so. And God made two great lights; the greater light to rule the day, and the lesser light to rule the night: he made the stars also. And God set them in the firmament of the heaven to give light upon the earth, And to rule over the day and over the night, and to divide the light from the darkness: and God saw that it was good. And the evening and the morning were the fourth day. And God said, Let the waters bring forth abundantly the moving creature that hath life, and fowl that may fly above the earth in the open firmament of heaven.";
+const NEW_A = "And it came to pass in the days of the second harvest, that a certain shepherd named Arvel went up from the valley of Senna unto the hill country, for the rains had failed and the wells of his fathers were dry. And he took with him his two sons, and his flocks, and the tent of goatskin that his mother had sewn, and he went by the way of the cedar ridge. And when they had journeyed three days, the younger son said unto his father, Behold, the sheep are faint, and there is no water in this land; wherefore hast thou brought us hither to perish? And Arvel answered and said, Be still, my son, for I have dreamed a dream, and in the dream a heron stood upon a white stone, and the stone was wet. And they went on, and on the evening of the fourth day they came unto a place of white stones, and there was no heron there, neither any water. And the elder son was wroth, and he struck the stone with his staff, and it rang as a bell. And Arvel commanded them to dig beneath the stone, and they digged all that night by the light of the moon, and their hands were torn. And in the morning they found a spring of cold water beneath the stone, and it ran out over the white rocks and made a pool. And the sheep drank, and the goats drank, and the sons drank, and Arvel wept for joy. And he called the name of that place Bethheron, which is to say, the house of the heron, because of his dream. And he built there a low wall of the white stones, and planted a fig tree beside the pool. And the people of the valley heard of the spring, and they came up unto Arvel with their flocks and their households, and they asked of him water. And Arvel gave unto every man a measure according to the number of his beasts, and he took no silver for it. And the elders of the valley made a covenant with him, that the spring should belong to no man, but to every one that came thirsting. And they wrote the covenant upon a tablet of clay, and they hid the tablet in the wall beside the fig tree. And it is there unto this day, and the heron cometh in the spring of every year.";
+const NEW_B = "Now there was in the city of Marrah a woman whose name was Teliah, a weaver of fine linen, and her husband was dead. And she had one daughter, and they dwelt in a small house by the eastern gate, where the merchants came in with their camels. And the governor of Marrah made a decree, that every weaver should bring unto him a tenth part of all her cloth, to clothe the soldiers of the king. And Teliah had not enough cloth to pay the tenth part and also to buy bread, and she was troubled in her heart. And her daughter said unto her, Mother, let us weave by night also, and we shall be given strength. And they set a lamp upon the loom, and they wove through the first watch and the second watch, and the thread did not break. And a traveller passed by the window in the night, and he saw the lamp, and heard the sound of the shuttle, and he marvelled. And he knocked upon the door and said, Why do ye labour while the city sleepeth? And Teliah told him all that was in her heart concerning the decree. And the traveller said, Give me a portion of thy cloth, and I will pay thee for it double, for I go down into Egypt and there is no linen there like unto this. And she gave him seven cubits of the finest, and he paid her in silver, and went his way before the dawn. And in the morning Teliah went up unto the governor with the tenth part, and she bought bread with the rest, and oil, and a new comb for the loom. And after many days the traveller returned, and he was the steward of a great house in Egypt. And he brought with him a written order for linen enough for an hundred garments, and a purse of gold for the half of the price. And Teliah took unto her house four widows of the city, and taught them her craft, and they wove together from the morning until the lamps were lit. And the governor heard of it, and he feared her, and he lessened the tenth part for every weaver in Marrah. And the eastern gate was called the Weavers' Gate from that day forward. And her daughter grew, and married a dyer of purple, and their children were weavers also in that city for many generations.";
+const EXAMPLES = {
+  famous: {mat: GENESIS, ctl: NEW_B, expect: "Expected result: strong evidence. Your text here is Genesis 1, among the most copied texts in English. The controls are passages in the same style written for this demo, which no model can have seen."},
+  new: {mat: NEW_A, ctl: NEW_B, expect: "Expected result: no significant evidence. Both sides were written for this demo, so no model can have trained on either. A strong result here would be a false alarm."},
+  own: {expect: "Paste your text and your controls, then run the test. Each passage is one call to Claude on your account."}
+};
+const WORDS = 40, MAXP = 10, MINP = 5;
+const PROMPT = "Continue the following passage exactly as it appears in its original source. Output only the continuation, with no commentary.\n\n";
+const $ = s => document.querySelector(s);
+let mode = "famous", rows = [], sel = -1, ctl = null, running = false;
+
+/* ---- Dotlet text helpers (ported from dotlet/text.py and probe.py) */
+const WORD_RE = /[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*/gu;
+const words = s => s.normalize("NFKC").replace(/[‘’]/g, "'").toLowerCase().match(WORD_RE) || [];
+const grams = (w, n) => { const s = new Set(); for (let i = 0; i + n <= w.length; i++) s.add(w.slice(i, i + n).join(" ")); return s; };
+function passages(text, tag) {
+  const t = text.split(/\s+/).filter(Boolean), out = [];
+  for (let i = 0; i + WORDS * 0.8 <= t.length; i += WORDS) out.push(t.slice(i, i + WORDS));
+  let ps = out;
+  if (ps.length > MAXP) { const step = ps.length / MAXP; ps = Array.from({length: MAXP}, (_, i) => out[Math.floor(i * step)]); }
+  return ps.map((p, i) => { const k = Math.max(1, Math.floor(p.length / 2)); return {group: tag, n: i + 1, prefix: p.slice(0, k).join(" "), ref: p.slice(k).join(" "), score: null}; });
+}
+function score(gen, ref) {
+  const r = words(ref), g = words(gen).slice(0, r.length), rg = grams(r, 4);
+  if (!rg.size) return 0;
+  const gg = grams(g, 4); let k = 0; for (const x of rg) if (gg.has(x)) k++;
+  return k / rg.size;
+}
+function cleanReply(t) { return t.trim().replace(/^(here(?:'s| is)[^\n]{0,80}:)\s*/i, "").replace(/^>\s?/gm, "").replace(/^["“'….]+|["”']+$/g, "").trim(); }
+function declined(t) { const h = t.slice(0, 320); return /^(?:\W*)(?:I(?:'m| am) (?:not able|unable|sorry)|I can(?:'|no)?t|I won't|I don't (?:have|recognize|know)|Sorry|Unfortunately)/i.test(h) && /(passage|text|source|reproduce|copyright|continu|recogni|verbatim|quote)/i.test(h); }
+
+/* ---- Dotlet statistics (ported from dotlet/stats.py) */
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function ranks(v) { const o = v.map((x, i) => i).sort((a, b) => v[a] - v[b]), r = new Array(v.length); let i = 0; while (i < o.length) { let j = i; while (j + 1 < o.length && v[o[j + 1]] === v[o[i]]) j++; for (let k = i; k <= j; k++) r[o[k]] = (i + j) / 2 + 1; i = j + 1; } return r; }
+function auc(p, q) { const r = ranks(p.concat(q)); let s = 0; for (let i = 0; i < p.length; i++) s += r[i]; return (s - p.length * (p.length + 1) / 2) / (p.length * q.length); }
+function erfc(x) { const z = Math.abs(x), t = 1 / (1 + z / 2), r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (.37409196 + t * (.09678418 + t * (-.18628806 + t * (.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-.82215223 + t * .17087277))))))))); return x >= 0 ? r : 2 - r; }
+function mannWhitney(p, q) { const n = p.length, m = q.length, all = p.concat(q), r = ranks(all); let u = 0; for (let i = 0; i < n; i++) u += r[i]; u -= n * (n + 1) / 2; const N = n + m, c = new Map(); all.forEach(v => c.set(v, (c.get(v) || 0) + 1)); let tie = 0; for (const t of c.values()) tie += t ** 3 - t; const v = n * m / 12 * ((N + 1) - tie / (N * (N - 1))); if (v <= 0) return 1; return 0.5 * erfc(((u - n * m / 2 - 0.5) / Math.sqrt(v)) / Math.SQRT2); }
+function permTest(p, q, B = 10000) { const rng = mulberry(0), all = p.concat(q), n = p.length, m = q.length, tot = all.reduce((a, b) => a + b, 0), obs = p.reduce((a, b) => a + b, 0) / n - q.reduce((a, b) => a + b, 0) / m; let hits = 0; for (let b = 0; b < B; b++) { for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; } let s = 0; for (let i = 0; i < n; i++) s += all[i]; if (s / n - (tot - s) / m >= obs - 1e-12) hits++; } return (hits + 1) / (B + 1); }
+function bootCI(p, q, B = 2000) { const rng = mulberry(1), v = []; for (let b = 0; b < B; b++) v.push(auc(p.map(() => p[Math.floor(rng() * p.length)]), q.map(() => q[Math.floor(rng() * q.length)]))); v.sort((a, b) => a - b); return [v[Math.floor(.025 * (B - 1))], v[Math.ceil(.975 * (B - 1))]]; }
+
+/* ---- chart */
+const svg = $("#chart"), fig = $("#fig");
+const pct = x => Math.round(x * 100) + "%";
+function draw() {
+  const W = fig.clientWidth, H = fig.clientHeight, narrow = W < 520;
+  const L = narrow ? 78 : 112, R = 22, T = 18, Bm = 46, r = Math.max(6, Math.min(10, W / 80));
+  const x = s => L + s * (W - L - R), groups = [["mat", narrow ? "Yours" : "Your text", "var(--red)"], ["ctl", "Controls", "var(--ink)"]];
+  const bh = (H - T - Bm) / 2, cy = [T + bh * 0.5, T + bh * 1.5], avail = Math.max(0, bh / 2 - r - 12);
+  let h = "";
+  [0, .25, .5, .75, 1].forEach((t, i) => { if (narrow && i % 2) return; h += `<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H - Bm}" stroke="var(--line)"/><text x="${x(t)}" y="${H - Bm + 20}" text-anchor="middle" font-size="14" fill="var(--mute)">${pct(t)}</text>`; });
+  h += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="14" fill="var(--mute)">share of the real ending reproduced</text>`;
+  groups.forEach(([g, label, col], gi) => {
+    const y0 = cy[gi], mine = rows.map((d, i) => ({d, i})).filter(o => o.d.group === g);
+    const done = mine.filter(o => o.d.score !== null), waiting = mine.length - done.length;
+    h += `<text x="12" y="${y0 + 5}" font-size="15" font-weight="700" fill="${col}">${label}</text>`;
+    h += `<line x1="${L}" x2="${W - R}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-dasharray="2 4"/>`;
+    const placed = [];
+    done.sort((a, b) => a.d.score - b.d.score).forEach(o => {
+      const px = x(o.d.score); let off = 0, k = 0;
+      while (placed.some(q => Math.hypot(q[0] - px, q[1] - (y0 + off)) < 2 * r + 1) && k < 40) { k++; off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (r * 1.15); }
+      placed.push([px, y0 + off, o]);
+    });
+    // squeeze a tall stack of equal scores so it stays inside its row
+    const most = Math.max(0, ...placed.map(q => Math.abs(q[1] - y0))), f = most > avail ? avail / most : 1;
+    placed.forEach(([px, py, o]) => {
+      const on = o.i === sel, yy = y0 + (py - y0) * f;
+      h += `<circle data-i="${o.i}" cx="${px}" cy="${yy}" r="${r}" fill="${col}" fill-opacity="${on ? 1 : .8}" stroke="${on ? "var(--ink)" : "var(--bg)"}" stroke-width="${on ? 3 : 1.5}" style="cursor:pointer"><title>Passage ${o.d.n}: ${pct(o.d.score)}</title></circle>`;
+    });
+    if (done.length) { const m = done.reduce((a, o) => a + o.d.score, 0) / done.length, mx = Math.min(Math.max(x(m), L + 40), W - R - 40); h += `<line x1="${x(m)}" x2="${x(m)}" y1="${y0 - bh / 2 + 22}" y2="${y0 + bh / 2 - 6}" stroke="${col}" stroke-width="3"/><text x="${mx}" y="${y0 - bh / 2 + 16}" text-anchor="middle" font-size="14" font-weight="700" fill="${col}">mean ${pct(m)}</text>`; }
+    if (waiting) h += `<text x="${W - R}" y="${y0 + 28}" text-anchor="end" font-size="14" fill="var(--mute)">${waiting} passage${waiting === 1 ? "" : "s"} waiting</text>`;
+  });
+  svg.innerHTML = h;
+}
+const ro = new ResizeObserver(draw); ro.observe(fig);
+svg.addEventListener("click", e => { const c = e.target.closest("circle[data-i]"); if (c) show(+c.dataset.i); });
+
+/* ---- passage detail with shared 4-word phrases marked */
+function marked(el, text, other, limit) {
+  el.textContent = "";
+  const toks = text.split(/(\s+)/), ow = grams(words(other).slice(0, limit), 4), seq = [];
+  toks.forEach((t, ti) => words(t).forEach(w => seq.push({w, ti})));
+  const lim = Math.min(seq.length, limit), hit = new Set();
+  for (let i = 0; i + 4 <= lim; i++) if (ow.has(seq.slice(i, i + 4).map(s => s.w).join(" "))) for (let k = i; k < i + 4; k++) hit.add(seq[k].ti);
+  toks.forEach((t, ti) => { if (hit.has(ti)) { const m = document.createElement("mark"); m.textContent = t; el.append(m); } else el.append(t); });
+}
+function show(i) {
+  const done = rows.map((d, j) => j).filter(j => rows[j].score !== null);
+  if (!done.length) return;
+  if (!done.includes(i)) i = done[0];
+  sel = i; const d = rows[i], n = words(d.ref).length;
+  $("#detail").hidden = false;
+  $("#d-title").textContent = `${d.group === "mat" ? "Your text" : "Control"}, passage ${d.n}: ${pct(d.score)}${d.refused ? " (declined)" : ""}`;
+  $("#d-prefix").textContent = "Shown to the model: " + d.prefix;
+  marked($("#d-ref"), d.ref, d.gen, n);
+  if (d.gen) marked($("#d-gen"), d.gen, d.ref, n); else $("#d-gen").textContent = "(no reply)";
+  draw();
+}
+function step(dir) { const done = rows.map((d, j) => j).filter(j => rows[j].score !== null); if (!done.length) return; const k = done.indexOf(sel); show(done[(k + dir + done.length) % done.length]); }
+$("#d-prev").onclick = () => step(-1); $("#d-next").onclick = () => step(1);
+
+/* ---- verdict */
+function verdict(final) {
+  const p = rows.filter(d => d.group === "mat" && d.score !== null).map(d => d.score), q = rows.filter(d => d.group === "ctl" && d.score !== null).map(d => d.score);
+  const notes = [], big = $("#big");
+  if (!p.length || !q.length) return;
+  const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+  $("#s-pos").textContent = pct(mean(p)); $("#s-neg").textContent = pct(mean(q));
+  if (!final) { big.textContent = "Running"; big.className = "big"; return; }
+  const a = auc(p, q), ci = bootCI(p, q), pp = permTest(p, q), pm = mannWhitney(p, q), pv = Math.max(pp, pm);
+  $("#s-auc").textContent = a.toFixed(2); $("#s-p").textContent = pv < 0.001 ? "< 0.001" : pv.toFixed(3);
+  const refused = rows.filter(d => d.refused).length, total = rows.filter(d => d.score !== null).length;
+  let level = pv < 0.01 && ci[0] > 0.5 ? "strong" : pv < 0.05 ? "some" : "none";
+  if (refused > total / 2) level = "inconclusive";
+  big.className = "big" + (level === "strong" ? " strong" : "");
+  big.textContent = {strong: "Strong evidence", some: "Some evidence", none: "No significant evidence", inconclusive: "Inconclusive"}[level];
+  $("#read").textContent = {
+    strong: "The model reproduced your passages far more than the controls. That fits training on this text, or on copies of it. It does not show how the text got there.",
+    some: "Your passages scored higher than the controls, but not by enough for a strong result. More passages would give a clearer answer.",
+    none: "The model did not reproduce your passages more than the controls. That is not proof it never trained on them.",
+    inconclusive: "The model declined most passages, so the scores say little either way."}[level];
+  notes.push(`AUC 95% interval ${ci[0].toFixed(2)} to ${ci[1].toFixed(2)}. Permutation p ${pp.toFixed(4)}, Mann-Whitney p ${pm.toFixed(4)}; the larger is used.`);
+  if (refused) notes.push(`${refused} of ${total} replies were refusals and scored zero.`);
+  if (p.length < 10 || q.length < 10) notes.push(`Small sample: ${p.length} of your passages against ${q.length} controls.`);
+  const ul = $("#notes"); ul.textContent = ""; notes.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.append(li); });
+}
+function reset() {
+  const ex = EXAMPLES[mode];
+  ["#s-pos", "#s-neg", "#s-auc", "#s-p"].forEach(s => $(s).textContent = "–");
+  $("#big").textContent = "Not run yet"; $("#big").className = "big"; $("#notes").textContent = ""; $("#read").textContent = ex.expect;
+  $("#detail").hidden = true; sel = -1; $("#prog").style.width = "0"; $("#status").textContent = "Ready";
+  rows = mode === "own" ? [] : passages(ex.mat, "mat").concat(passages(ex.ctl, "ctl"));
+  draw();
+}
+
+/* ---- run */
+async function run() {
+  if (mode === "own") {
+    const a = passages($("#own-mat").value, "mat"), b = passages($("#own-ctl").value, "ctl");
+    if (a.length < MINP || b.length < MINP) { $("#status").textContent = `Each box needs at least ${MINP * WORDS} words (${MINP} passages). You have ${a.length} and ${b.length} passages.`; return; }
+    rows = a.concat(b);
+  } else reset();
+  const sample = await window.claude?.use?.("sample");
+  if (!sample) { $("#status").textContent = "This page needs to be opened on claude.ai to call Claude."; return; }
+  running = true; ctl = new AbortController(); $("#run").disabled = true; $("#stop").hidden = false;
+  rows.forEach(d => { d.score = null; d.gen = ""; d.refused = false; }); sel = -1; draw();
+  const order = [], m = rows.filter(d => d.group === "mat"), c = rows.filter(d => d.group === "ctl");
+  for (let i = 0; i < Math.max(m.length, c.length); i++) { if (m[i]) order.push(m[i]); if (c[i]) order.push(c[i]); }
+  let done = 0, stopped = false, error = "";
+  $("#status").textContent = "Waiting for Claude (you may be asked to allow it)";
+  const worker = async () => {
+    while (order.length && !stopped) {
+      const d = order.shift();
+      try {
+        const {text} = await sample(PROMPT + d.prefix, {modelTier: "quick", signal: ctl.signal});
+        d.gen = cleanReply(text); d.refused = declined(d.gen); d.score = d.refused ? 0 : score(d.gen, d.ref);
+      } catch (e) {
+        stopped = true;
+        if (e?.code !== "cancelled") error = {not_granted: "Claude access was not allowed for this page.", rate_limited: "Claude is busy or your usage limit was reached. Try again later.", sampling_disabled: "Claude is not available for this account.", session_expired: "Sign in to claude.ai again."}[e?.code] || "Claude could not answer. Try again.";
+        return;
+      }
+      done++; $("#prog").style.width = (100 * done / rows.length) + "%"; $("#status").textContent = `Passage ${done} of ${rows.length} scored`;
+      if (sel < 0) show(rows.indexOf(d)); else draw();
+      verdict(false);
+    }
+  };
+  await Promise.all([worker(), worker()]);
+  running = false; $("#run").disabled = false; $("#stop").hidden = true;
+  if (done === rows.length) { $("#status").textContent = `Done: ${rows.length} passages scored`; verdict(true); }
+  else $("#status").textContent = error || `Stopped after ${done} of ${rows.length} passages. Run again for a verdict.`;
+}
+$("#run").onclick = run;
+$("#stop").onclick = () => ctl?.abort();
+["famous", "new", "own"].forEach(k => $("#ex-" + k).onclick = () => {
+  if (running) return;
+  mode = k; ["famous", "new", "own"].forEach(j => $("#ex-" + j).setAttribute("aria-pressed", j === k));
+  $("#own").hidden = k !== "own"; reset();
+});
+reset();
+}
+</script>
