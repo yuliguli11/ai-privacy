@@ -6,8 +6,14 @@ through `dotlet_adapter.py`.
 
 ## Status
 
-**No real results yet.** The model and dataset are on Hugging Face, which the
-build machine could not reach. What exists and is tested on made-up data:
+**No real results yet.** Pythia-70m (`EleutherAI/pythia-70m`, revision
+`a39f36b`) now downloads and runs through Dotlet's scoring code. The MIMIR
+dataset (`iamgroot42/mimir`, revision `02500d3`) is gated: the Hugging Face
+account must be approved by the dataset owners first. Set
+`HF_HUB_DISABLE_XET=1` when downloading if `cas-server.xethub.hf.co` is not
+reachable from your network.
+
+What exists and is tested on made-up data:
 
 | File | What it does |
 |---|---|
