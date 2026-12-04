@@ -76,17 +76,22 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return (max(0.0, c - h), min(1.0, c + h))
 
 
-def doc_metrics(pos, neg, seed: int, n_boot: int = 1000) -> dict:
+def doc_metrics(pos, neg, seed: int, n_boot: int = 1000, cal=None) -> dict:
     """AUC and TPR at 1% / 0.1% FPR.
 
-    Never-seen documents are split in half at random. Thresholds are set on the
-    calibration half only; AUC, TPR and the realised FPR are reported on the
-    other half (plus all trained-on documents, which play no part in calibration).
+    Thresholds are set on calibration never-seen documents only. If `cal` is
+    given it is a separate calibration set and all of `neg` is used for testing;
+    otherwise `neg` is split in half at random. AUC, TPR and the realised FPR are
+    reported on the test never-seen documents plus all trained-on documents,
+    which play no part in calibration.
     """
     pos, neg = np.asarray(pos, float), np.asarray(neg, float)
     rng = np.random.default_rng(seed)
-    perm = rng.permutation(neg.size)
-    cal, test = neg[perm[: neg.size // 2]], neg[perm[neg.size // 2:]]
+    if cal is None:
+        perm = rng.permutation(neg.size)
+        cal, test = neg[perm[: neg.size // 2]], neg[perm[neg.size // 2:]]
+    else:
+        cal, test = np.asarray(cal, float), neg
     boots = [auc(rng.choice(pos, pos.size), rng.choice(test, test.size)) for _ in range(n_boot)]
     out = {
         "n_members": int(pos.size), "n_nonmembers_calibration": int(cal.size), "n_nonmembers_test": int(test.size),

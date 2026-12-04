@@ -1,0 +1,16 @@
+{
+  "seed": 20261204,
+  "model": "croissantllm/CroissantLLMBase",
+  "model_revision": "47baabdf7ed66de1d33e159e62a5aa947c7e2553",
+  "model_path": null,
+  "traps_dataset": {"repo": "imperial-cpg/copyright-traps", "revision": "487062f5e7d5f6dd122957583433491e9fcc8d2d"},
+  "extra_nonmembers_dataset": {"repo": "imperial-cpg/copyright-traps-extra-non-members", "revision": "23003a705a277a66d340c4e881cc4f90b6f4c2e4"},
+  "lengths": [25, 50, 100],
+  "repetitions": [10, 100, 1000],
+  "extra_per_length": 2000,
+  "batch_size": 500,
+  "collection_sizes": [10, 50, 100],
+  "collection_trials": 100,
+  "flag_rule": "A trap set is flagged only on Dotlet's STRONG verdict (p < 0.01 and AUC interval above 0.5) for its primary score, Min-K%.",
+  "workers": 4
+}
