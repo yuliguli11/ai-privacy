@@ -133,7 +133,12 @@ On loss and zlib, STRONG flags on planted collections were rarer: for 100 tok ×
 
 ## Watermark false-alarm check
 
-See `watermark_null.py`. Results are added below once the run finishes.
+`watermark_null.py` runs `dotlet watermark verify` (Dotlet branch `claude/watermark`) on CroissantLLM with 10 freshly made keys. Each key has 200 traps of 60 words: 100 published and 100 secret. The model was trained long before these keys existed, so any flag is a false alarm.
+
+- **Min-K% (primary):** 0 of 10 keys flagged STRONG, and none flagged SOME. Median AUC was 0.48 and p-values ranged from 0.37 to 0.95.
+- **Other scores:** one key got SOME on zlib (p = 0.011), which is within what chance gives across 30 secondary tests.
+
+This shows the published-vs-secret design does not raise false alarms on a real model. It cannot show how well the watermark *detects* training, because no available model was trained on these traps. Section 2 is the best available guide: 100-token traps seen 1,000 times, 100 of them, were flagged in 40% of collections. Dotlet's traps use random wording, which should help (see the perplexity finding above), but that is not yet measured. Results are in `watermark_null_summary.json`.
 
 ## Rerun
 
