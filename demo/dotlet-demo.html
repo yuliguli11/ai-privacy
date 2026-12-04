@@ -384,6 +384,7 @@ async function run() {
   } else reset();
   let sample = null;
   if (engine === "claude") {
+    $("#status").textContent = "Connecting to Claude";
     sample = await window.claude?.use?.("sample");
     if (!sample) { $("#status").textContent = "Your Claude account isn't available here. Choose an API key or copy and paste."; return; }
   }
@@ -414,7 +415,9 @@ async function run() {
       verdict(false);
     }
   };
+  const nudge = engine === "claude" && setTimeout(() => { if (!done && !stopped) $("#status").textContent = "Still waiting for Claude. If a “Use Claude” box is open, choose Allow. If you see none, open this page's Permissions menu at the top right and allow Claude, then run again."; }, 12000);
   await Promise.all(engine === "manual" ? [worker()] : [worker(), worker()]);
+  clearTimeout(nudge);
   running = false; $("#run").disabled = false; $("#stop").hidden = true; $("#manual").hidden = true;
   if (done === rows.length) { $("#status").textContent = `Done: ${rows.length} passages scored`; verdict(true); }
   else $("#status").textContent = error || `Stopped after ${done} of ${rows.length} passages. Run again for a verdict.`;
