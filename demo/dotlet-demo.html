@@ -125,6 +125,7 @@ footer{font-size:14px;color:var(--mute)}
     <div><label for="api-model">Model</label><input id="api-model" value="claude-opus-5-5" spellcheck="false"></div>
     <p class="hint">The key stays in this browser tab and goes only to api.anthropic.com. A run is about 20 short requests. Get a key at console.anthropic.com.</p>
   </div>
+  <p class="hint" id="access" hidden><span id="access-text"></span> <button class="ghost" id="access-btn" hidden></button></p>
   <p class="hint" id="manualhint" hidden>No account or key needed. The page gives you each prompt to paste into any AI chatbot, then you paste its reply back. Start a fresh chat for each prompt, so earlier passages can't help.</p>
 </div></section>
 
@@ -327,7 +328,35 @@ let engine = window.claude?.use ? "claude" : "key", manualResolve = null;
 function setEngine(k) {
   engine = k; ["claude", "key", "manual"].forEach(j => $("#en-" + j).setAttribute("aria-pressed", j === k));
   $("#keybox").hidden = k !== "key"; $("#manualhint").hidden = k !== "manual";
+  $("#access").hidden = k !== "claude"; if (k === "claude") checkAccess();
 }
+/* ---- Claude access: read the permission state so the page can say what is wrong */
+const ACCESS = {
+  granted: ["Claude access: allowed.", ""],
+  prompt: ["Claude access: not allowed yet. Click to allow it, or run the test and choose Allow.", "Allow Claude"],
+  denied: ["Claude access: turned off for this page. Turn it back on in the Permissions panel.", "Open permissions"],
+  unavailable: ["Claude access isn't available here. Open this page inside claude.ai, or use an API key or copy and paste.", ""],
+  checking: ["Checking Claude access", ""]
+};
+let accessState = "checking";
+function showAccess(s) {
+  accessState = s; const [t, b] = ACCESS[s] || ACCESS.unavailable;
+  $("#access-text").textContent = t; $("#access-btn").textContent = b; $("#access-btn").hidden = !b;
+}
+async function checkAccess() {
+  showAccess("checking");
+  const perms = await window.claude?.use?.("permissions");
+  if (!perms) return showAccess("unavailable");
+  try { showAccess(await perms.state("sample")); } catch { showAccess("unavailable"); }
+}
+$("#access-btn").onclick = async () => {
+  const perms = await window.claude?.use?.("permissions");
+  if (!perms) return showAccess("unavailable");
+  try {
+    if (accessState === "denied") { await perms.manage(); showAccess(await perms.state("sample")); }
+    else showAccess((await perms.request(["sample"])).sample || "unavailable");
+  } catch { $("#access-text").textContent = "The Permissions panel didn't open. Use the Permissions menu at the top right of this page."; }
+};
 const sleep = (ms, sig) => new Promise((ok, no) => { const t = setTimeout(ok, ms); sig?.addEventListener("abort", () => { clearTimeout(t); no({code: "cancelled"}); }, {once: true}); });
 class Fatal { constructor(m) { this.message = m; } }
 async function askAnthropic(prompt, signal) {
