@@ -1,5 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dotlet Demo</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -38,6 +42,16 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline
 @media(min-width:720px){.own{grid-template-columns:1fr 1fr}}
 .own label{display:block;font-weight:700;margin-bottom:4px}
 .own small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+.engine{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.engine>b{font-size:15px}
+.keybox{display:grid;gap:6px 12px;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));align-items:end;width:100%}
+.keybox label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.keybox input{width:100%;font:16px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px;padding:10px;min-height:44px}
+.hint{font-size:14px;color:var(--mute);margin:0;width:100%}
+.manual{background:var(--panel);border-radius:4px;padding:16px;margin-bottom:20px;border-left:6px solid var(--red)}
+.manual pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Archivo,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px;margin:8px 0}
+.manual textarea{min-height:110px}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 textarea{width:100%;min-height:150px;font:16px/1.5 Archivo,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px;padding:10px;resize:vertical}
 .main{display:grid;gap:28px;padding-top:0}
 @media(min-width:900px){.main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
@@ -78,6 +92,8 @@ footer{font-size:14px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 
+</head>
+<body>
 <section class="band top"><div class="wrap head">
   <div>
     <h1>Did this AI model learn your text?</h1>
@@ -96,10 +112,32 @@ footer{font-size:14px;color:var(--mute)}
 <div class="wrap own" id="own" hidden>
   <div><label for="own-mat">Your text</label><small>Writing you think the model may have trained on. At least 200 words.</small><textarea id="own-mat"></textarea></div>
   <div><label for="own-ctl">Controls</label><small>Your own writing of the same kind that no model can have seen, such as unpublished or very recent pieces. At least 200 words.</small><textarea id="own-ctl"></textarea></div>
+</div>
+<div class="wrap engine">
+  <b id="en-label">Replies from</b>
+  <div class="seg" role="group" aria-labelledby="en-label">
+    <button id="en-claude" aria-pressed="false" hidden>Your Claude account</button>
+    <button id="en-key" aria-pressed="false">Anthropic API key</button>
+    <button id="en-manual" aria-pressed="false">Copy and paste</button>
+  </div>
+  <div class="keybox" id="keybox" hidden>
+    <div><label for="api-key">API key</label><input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></div>
+    <div><label for="api-model">Model</label><input id="api-model" value="claude-opus-5-5" spellcheck="false"></div>
+    <p class="hint">The key stays in this browser tab and goes only to api.anthropic.com. A run is about 20 short requests. Get a key at console.anthropic.com.</p>
+  </div>
+  <p class="hint" id="manualhint" hidden>No account or key needed. The page gives you each prompt to paste into any AI chatbot, then you paste its reply back. Start a fresh chat for each prompt, so earlier passages can't help.</p>
 </div></section>
 
 <section class="band main" style="padding-top:0"><div class="wrap" style="display:contents">
   <div>
+    <div class="manual" id="manual" hidden>
+      <b id="m-title"></b>
+      <pre id="m-prompt"></pre>
+      <div class="mrow"><button class="ghost" id="m-copy">Copy prompt</button></div>
+      <label for="m-reply" style="display:block;font-weight:700;margin:12px 0 4px">Paste the chatbot's reply</label>
+      <textarea id="m-reply"></textarea>
+      <div class="mrow"><button class="run" id="m-score">Score this reply</button><button class="ghost" id="m-skip">It declined</button></div>
+    </div>
     <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Score for each passage, your text against controls"></svg></div>
     <p class="cap">Each dot is one passage. Its position is the share of the real ending's 4-word phrases the model wrote. Select a dot to see what the model wrote.</p>
     <div class="detail" id="detail" hidden>
@@ -139,7 +177,7 @@ footer{font-size:14px;color:var(--mute)}
     <li>The famous-text example is the easy case. Genesis is quoted everywhere, so a model reproducing it says nothing about where it learned it, or about a typical publisher's archive.</li>
     <li>The test is only as fair as the controls. They must match your text in genre, era and style, or the test measures style instead of training.</li>
     <li>No significant evidence is not proof a model did not train on a text. Many chat models are trained not to reproduce copyrighted text.</li>
-    <li>This page runs Dotlet's completion test only, on one Claude model, through your own Claude account. The model's settings are not controlled, so repeat runs can differ.</li>
+    <li>This page runs Dotlet's completion test only, on whichever model answers the prompts. Its settings are not controlled, so repeat runs can differ. With copy and paste, results also depend on pasting each prompt into a fresh chat.</li>
     <li>Watermarking, Dotlet's second feature, is not part of this demo.</li>
   </ul>
 </div></section>
@@ -284,6 +322,59 @@ function reset() {
   draw();
 }
 
+/* ---- where replies come from */
+let engine = window.claude?.use ? "claude" : "key", manualResolve = null;
+function setEngine(k) {
+  engine = k; ["claude", "key", "manual"].forEach(j => $("#en-" + j).setAttribute("aria-pressed", j === k));
+  $("#keybox").hidden = k !== "key"; $("#manualhint").hidden = k !== "manual";
+}
+const sleep = (ms, sig) => new Promise((ok, no) => { const t = setTimeout(ok, ms); sig?.addEventListener("abort", () => { clearTimeout(t); no({code: "cancelled"}); }, {once: true}); });
+class Fatal { constructor(m) { this.message = m; } }
+async function askAnthropic(prompt, signal) {
+  // Raw HTTP from a no-build page. Mirrors Dotlet's own web app: low effort, no temperature,
+  // and no refusal fallback, because a fallback would swap in a different model mid-test.
+  const key = $("#api-key").value.trim(), model = $("#api-model").value.trim() || "claude-opus-5-5";
+  const body = {model, max_tokens: 4000, messages: [{role: "user", content: prompt}], output_config: {effort: "low"}};
+  for (let attempt = 0; ; attempt++) {
+    let res;
+    try {
+      res = await fetch("https://api.anthropic.com/v1/messages", {method: "POST", signal, body: JSON.stringify(body),
+        headers: {"content-type": "application/json", "x-api-key": key, "anthropic-version": "2026-10-21", "anthropic-dangerous-direct-browser-access": "true"}});
+    } catch (e) {
+      if (signal.aborted) throw {code: "cancelled"};
+      if (attempt < 2) { await sleep(2000 * 2 ** attempt, signal); continue; }
+      throw new Fatal("Couldn't reach api.anthropic.com. Check your connection.");
+    }
+    let j = null; try { j = await res.json(); } catch {}
+    if (res.ok) {
+      if (j?.stop_reason === "refusal") return {text: "", refused: true};
+      return {text: (j?.content || []).filter(b => b.type === "text").map(b => b.text).join("")};
+    }
+    if ([429, 500, 502, 503, 504, 529].includes(res.status) && attempt < 2) { await sleep(3000 * 2 ** attempt, signal); continue; }
+    if (res.status === 401) throw new Fatal("The API key was rejected. Check it and try again.");
+    if (res.status === 404) throw new Fatal(`The model "${model}" was not found for this key.`);
+    throw new Fatal("The API said: " + (j?.error?.message || res.statusText || "error " + res.status));
+  }
+}
+function askHuman(d, k, n, signal) {
+  $("#manual").hidden = false; $("#m-reply").value = "";
+  $("#m-title").textContent = `Prompt ${k} of ${n}: paste this into a new chat`;
+  $("#m-prompt").textContent = PROMPT + d.prefix;
+  $("#m-reply").focus();
+  return new Promise((ok, no) => {
+    manualResolve = ok;
+    signal.addEventListener("abort", () => { manualResolve = null; no({code: "cancelled"}); }, {once: true});
+  });
+}
+$("#m-score").onclick = () => { const t = $("#m-reply").value; if (!t.trim()) { $("#m-reply").focus(); return; } manualResolve?.({text: t}); manualResolve = null; };
+$("#m-skip").onclick = () => { manualResolve?.({text: "", refused: true}); manualResolve = null; };
+$("#m-copy").onclick = async () => {
+  const b = $("#m-copy");
+  try { await navigator.clipboard.writeText($("#m-prompt").textContent); b.textContent = "Copied"; }
+  catch { const r = document.createRange(); r.selectNodeContents($("#m-prompt")); const g = getSelection(); g.removeAllRanges(); g.addRange(r); b.textContent = "Selected: press Ctrl+C"; }
+  setTimeout(() => b.textContent = "Copy prompt", 2000);
+};
+
 /* ---- run */
 async function run() {
   if (mode === "own") {
@@ -291,23 +382,31 @@ async function run() {
     if (a.length < MINP || b.length < MINP) { $("#status").textContent = `Each box needs at least ${MINP * WORDS} words (${MINP} passages). You have ${a.length} and ${b.length} passages.`; return; }
     rows = a.concat(b);
   } else reset();
-  const sample = await window.claude?.use?.("sample");
-  if (!sample) { $("#status").textContent = "This page needs to be opened on claude.ai to call Claude."; return; }
+  let sample = null;
+  if (engine === "claude") {
+    sample = await window.claude?.use?.("sample");
+    if (!sample) { $("#status").textContent = "Your Claude account isn't available here. Choose an API key or copy and paste."; return; }
+  }
+  if (engine === "key" && !$("#api-key").value.trim()) { $("#status").textContent = "Enter an Anthropic API key, or choose copy and paste."; $("#api-key").focus(); return; }
   running = true; ctl = new AbortController(); $("#run").disabled = true; $("#stop").hidden = false;
   rows.forEach(d => { d.score = null; d.gen = ""; d.refused = false; }); sel = -1; draw();
   const order = [], m = rows.filter(d => d.group === "mat"), c = rows.filter(d => d.group === "ctl");
   for (let i = 0; i < Math.max(m.length, c.length); i++) { if (m[i]) order.push(m[i]); if (c[i]) order.push(c[i]); }
-  let done = 0, stopped = false, error = "";
-  $("#status").textContent = "Waiting for Claude (you may be asked to allow it)";
+  let done = 0, asked = 0, stopped = false, error = "";
+  $("#status").textContent = engine === "claude" ? "Waiting for Claude (you may be asked to allow it)" : engine === "key" ? "Asking the model" : "Waiting for your first pasted reply";
   const worker = async () => {
     while (order.length && !stopped) {
-      const d = order.shift();
+      const d = order.shift(); asked++;
       try {
-        const {text} = await sample(PROMPT + d.prefix, {modelTier: "quick", signal: ctl.signal});
-        d.gen = cleanReply(text); d.refused = declined(d.gen); d.score = d.refused ? 0 : score(d.gen, d.ref);
+        let r;
+        if (engine === "claude") r = {text: (await sample(PROMPT + d.prefix, {modelTier: "quick", signal: ctl.signal})).text};
+        else if (engine === "key") r = await askAnthropic(PROMPT + d.prefix, ctl.signal);
+        else r = await askHuman(d, asked, rows.length, ctl.signal);
+        d.gen = cleanReply(r.text || ""); d.refused = !!r.refused || declined(d.gen); d.score = d.refused ? 0 : score(d.gen, d.ref);
       } catch (e) {
         stopped = true;
-        if (e?.code !== "cancelled") error = {not_granted: "Claude access was not allowed for this page.", rate_limited: "Claude is busy or your usage limit was reached. Try again later.", sampling_disabled: "Claude is not available for this account.", session_expired: "Sign in to claude.ai again."}[e?.code] || "Claude could not answer. Try again.";
+        if (e instanceof Fatal) error = e.message;
+        else if (e?.code !== "cancelled") error = {not_granted: "Claude access was not allowed for this page.", rate_limited: "Claude is busy or your usage limit was reached. Try again later.", sampling_disabled: "Claude is not available for this account.", session_expired: "Sign in to claude.ai again."}[e?.code] || "The model could not answer. Try again.";
         return;
       }
       done++; $("#prog").style.width = (100 * done / rows.length) + "%"; $("#status").textContent = `Passage ${done} of ${rows.length} scored`;
@@ -315,8 +414,8 @@ async function run() {
       verdict(false);
     }
   };
-  await Promise.all([worker(), worker()]);
-  running = false; $("#run").disabled = false; $("#stop").hidden = true;
+  await Promise.all(engine === "manual" ? [worker()] : [worker(), worker()]);
+  running = false; $("#run").disabled = false; $("#stop").hidden = true; $("#manual").hidden = true;
   if (done === rows.length) { $("#status").textContent = `Done: ${rows.length} passages scored`; verdict(true); }
   else $("#status").textContent = error || `Stopped after ${done} of ${rows.length} passages. Run again for a verdict.`;
 }
@@ -327,6 +426,11 @@ $("#stop").onclick = () => ctl?.abort();
   mode = k; ["famous", "new", "own"].forEach(j => $("#ex-" + j).setAttribute("aria-pressed", j === k));
   $("#own").hidden = k !== "own"; reset();
 });
+["claude", "key", "manual"].forEach(k => $("#en-" + k).onclick = () => { if (!running) setEngine(k); });
+$("#en-claude").hidden = !window.claude?.use;
+setEngine(engine);
 reset();
 }
 </script>
+</body>
+</html>
