@@ -408,7 +408,13 @@ $("#m-copy").onclick = async () => {
 async function run() {
   if (mode === "own") {
     const a = passages($("#own-mat").value, "mat"), b = passages($("#own-ctl").value, "ctl");
-    if (a.length < MINP || b.length < MINP) { $("#status").textContent = `Each box needs at least ${MINP * WORDS} words (${MINP} passages). You have ${a.length} and ${b.length} passages.`; return; }
+    if (a.length < MINP || b.length < MINP) {
+      $("#status").textContent = "Not started";
+      $("#big").textContent = "Add more text"; $("#big").className = "big strong";
+      const short = [a.length < MINP && `Your text has ${a.length}`, b.length < MINP && `Controls have ${b.length}`].filter(Boolean).join("; ");
+      $("#read").textContent = `Each box needs at least ${MINP} passages (${MINP * WORDS} words); 10 passages (${10 * WORDS} words) is better. ${short}. Paste more, then run again.`;
+      return;
+    }
     rows = a.concat(b);
   } else reset();
   let sample = null;
