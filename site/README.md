@@ -11,7 +11,7 @@ A one-page site that explains Dotlet and collects demo requests. It is plain HTM
 1. Sign up at netlify.com with your GitHub account.
 2. **Add new site → Import an existing project → GitHub**, choose `yuliguli11/ai-privacy` and the branch that holds this folder. Netlify reads `netlify.toml`, so leave the build settings empty, then click **Deploy**.
 3. Turn on form collection: **Site configuration → Forms → Enable form detection**, then **Deploys → Trigger deploy** once so Netlify finds the form.
-4. Get an email for each request: **Forms → Form notifications → Add notification → Email notification**, form `demo`.
+4. Get an email for each request: **Forms → Form notifications → Add notification → Email notification**, form `demo`, address getdotlet@gmail.com.
 5. Connect your domain: **Domain management → Add a domain → getdotlet.com**, then follow Netlify's instructions to update the DNS records at the registrar where you bought the domain. HTTPS is set up automatically, usually within an hour.
 6. Test it: submit the form once yourself and check it appears under **Forms → demo** and in your inbox.
 

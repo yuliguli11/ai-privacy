@@ -204,6 +204,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div>
       <h2>Request a demo</h2>
       <p class="intro">Tell us a little about your organisation. We'll show you Dotlet on writing like yours and answer your questions. We reply within two working days.</p>
+      <p class="intro">Prefer email? Write to <a href="mailto:getdotlet@gmail.com">getdotlet@gmail.com</a>.</p>
     </div>
     <div>
       <form name="demo" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company_site" id="demo-form">
@@ -261,7 +262,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <footer>
   <div class="wrap">
     <span>&copy; 2026 Dotlet</span>
-    <a href="#demo">Request a demo</a>
+    <span><a href="mailto:getdotlet@gmail.com">getdotlet@gmail.com</a> &nbsp; <a href="#demo">Request a demo</a></span>
   </div>
 </footer>
 
@@ -281,7 +282,7 @@ form.addEventListener("submit", async (e) => {
     const done = document.getElementById("done"); done.hidden = false; done.focus();
   } catch {
     button.disabled = false; statusEl.className = "status err";
-    statusEl.textContent = "Your request didn't send. Check your connection and try again.";
+    statusEl.textContent = "Your request didn't send. Check your connection and try again, or email getdotlet@gmail.com.";
   }
 });
 </script>
