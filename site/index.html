@@ -4,205 +4,204 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dotlet: find out if AI models trained on your writing</title>
-<meta name="claude:search" content="A dark landing page for Dotlet with a full-screen aerial river image, thin white headline and a demo request form. It explains detecting and watermarking writing used to train AI models, aimed at publishers. A startup marketing site or product homepage.">
+<meta name="claude:search" content="A white landing page for Dotlet in heavy black type with signal red, opening on an example test result drawn as a dot chart. It explains detecting and watermarking writing used to train AI models, for publishers, and ends with a demo request form. A startup product homepage styled like a lab test sheet.">
 <meta name="description" content="Dotlet tests AI models for your published text, and marks what you publish next so you can prove it later. Built for publishers.">
 <meta property="og:title" content="Dotlet: find out if AI models trained on your writing">
 <meta property="og:description" content="Statistical tests for AI training on your archive, and watermarks for what you publish next.">
-<meta property="og:image" content="/img/delta.jpg">
-<meta name="theme-color" content="#161d1d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161d1d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c9a25a'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e4002b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --night:#161d1d;   /* channel water */
-  --deep:#1d2626;    /* raised panels */
-  --line:#34403f;    /* hairlines */
-  --mist:#b9c4c2;    /* body text */
-  --silt:#8b9795;    /* secondary text */
-  --snow:#f2f3ef;    /* headings */
-  --gold:#c9a25a;    /* accent, from the gold silt */
-  --gold-hi:#dcb874;
-  --display:"Montserrat",system-ui,sans-serif;
-  --text:"Inter",system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--night)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--night);color:var(--mist);font:400 17px/1.65 var(--text);-webkit-font-smoothing:antialiased}
-a{color:var(--gold)}
-a:hover{color:var(--gold-hi)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--display);color:var(--snow);margin:0}
-h2{font-weight:300;font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.01em;margin-bottom:20px}
-h3{font-weight:500;font-size:20px;line-height:1.3;margin-bottom:10px}
-p{margin:0 0 14px}
+/* VOICE work: a product page shown to publishers and their lawyers
+   IDEA the same lab test sheet as the Dotlet demo: specimen rows, one reading, one verdict
+   PICTURE dot strip chart of an example result, your passages against controls
+   COLOUR white, black, signal red for your text, one grey; night #0e0e0e
+   TYPE Archivo 112 width 800 for display + Archivo
+   LAYOUT laptop: title and buttons across the top, chart left, verdict right; phone: title, chart, verdict */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--panel:light-dark(#f4f4f4,#181818);--red:light-dark(#e4002b,#ff3b55);--hl:light-dark(#ffd9df,#5a1420)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink);text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{border-top:2px solid var(--ink)}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(36px,5.4vw,64px);line-height:1.02;max-width:13em;margin-bottom:16px}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin-bottom:14px}
+h3{font-size:20px;line-height:1.2;margin-bottom:8px}
+p{margin:0 0 12px}
+.lede{font-size:19px;max-width:54ch;margin:0}
+.intro{max-width:60ch;color:var(--mute);margin:0 0 36px}
 
-.btn{display:inline-block;font:500 15px/1 var(--display);letter-spacing:.02em;text-decoration:none;border-radius:999px;padding:16px 28px;cursor:pointer;border:1px solid transparent;transition:background-color .2s,color .2s,border-color .2s}
-.btn.solid{background:var(--snow);color:var(--night)}
-.btn.solid:hover{background:var(--gold-hi);color:var(--night)}
-.btn.ghost{border-color:rgba(242,243,239,.45);color:var(--snow);background:rgba(22,29,29,.2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.btn.ghost:hover{border-color:var(--snow);background:rgba(22,29,29,.45);color:var(--snow)}
+/* header */
+.top{border-top:8px solid var(--ink);padding-block:18px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mark{display:flex;align-items:center;gap:10px;font-stretch:112%;font-weight:800;font-size:24px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.mark i{width:14px;height:14px;border-radius:50%;background:var(--red)}
+.btn{display:inline-flex;align-items:center;font:700 16px Archivo,sans-serif;font-stretch:112%;text-decoration:none;border-radius:4px;padding:0 22px;min-height:48px;cursor:pointer;border:2px solid transparent}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{filter:brightness(1.08)}
+.btn.line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn.line:hover{background:var(--ink);color:var(--bg)}
+.nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 
-/* ---------- hero: the photograph is the page ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:var(--snow);
-  background:var(--night) url(img/delta.jpg) center/cover no-repeat}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(22,29,29,.35) 0%,rgba(22,29,29,0) 22%,rgba(22,29,29,.15) 60%,var(--night) 100%)}
-.hero>*{position:relative;z-index:1}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:26px 24px;width:100%}
-.mark{display:flex;align-items:center;gap:10px;font:400 22px/1 var(--display);letter-spacing:.01em;color:var(--snow);text-decoration:none}
-.mark i{width:9px;height:9px;border-radius:50%;background:var(--gold);display:block;margin-top:2px}
-.mark:hover{color:var(--snow)}
-.hero-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 24px 120px;width:100%}
-h1{font-weight:300;font-size:clamp(40px,7.2vw,92px);line-height:1.04;letter-spacing:-.025em;max-width:14ch;text-shadow:0 2px 40px rgba(0,0,0,.35)}
-.lede{font:300 clamp(18px,1.9vw,22px)/1.55 var(--display);color:#e3e7e3;max-width:34rem;margin:28px auto 40px;text-shadow:0 1px 20px rgba(0,0,0,.5)}
-.ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.domain{position:absolute;left:0;right:0;bottom:28px;margin:0;text-align:center;font:300 15px/1 var(--display);letter-spacing:.04em;color:rgba(242,243,239,.7)}
-@media (max-width:520px){
-  .nav .btn{padding:12px 18px;font-size:14px}
-  .hero-body{padding-bottom:96px}
-}
+/* hero */
+.head{display:grid;gap:24px;align-items:end;padding-bottom:28px}
+@media(min-width:900px){.head{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+@media(min-width:900px){.ctas{justify-content:flex-end}}
+.result{display:grid;gap:28px}
+@media(min-width:900px){.result{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.fig{position:relative;min-height:300px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cap{font-size:14px;color:var(--mute);margin:8px 0 0}
+.verdict{border-top:2px solid var(--ink);padding-top:14px}
+.verdict .k{font-size:14px;color:var(--mute);margin:0 0 6px}
+.verdict .big{font-stretch:112%;font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;color:var(--red);margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 12px}
+.stats div{background:var(--bg);padding:10px 12px}
+.stats span{display:block;font-size:14px;color:var(--mute)}
+.stats b{font-stretch:112%;font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict p{font-size:15px;margin:0}
 
-/* ---------- sections ---------- */
-section{padding:112px 0;border-top:1px solid var(--line)}
-section.first{border-top:0;padding-top:40px}
-.lead{max-width:38rem;color:var(--silt);font-size:18px;margin:0 0 56px}
+/* specimen passage */
+.specimen{display:grid;gap:32px}
+@media(min-width:900px){.specimen{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px}}
+.detail{background:var(--panel);border-radius:4px;padding:20px}
+.detail h3{font-size:14px;font-weight:700;font-stretch:100%;letter-spacing:0;color:var(--mute);margin:0 0 4px}
+.detail p{margin:0 0 16px}
+.detail p:last-child{margin:0}
+mark{background:var(--hl);color:inherit;padding:0 1px}
 
-/* the specimen: what a test looks like on one passage */
-.specimen{display:grid;gap:56px;align-items:center}
-@media (min-width:940px){.specimen{grid-template-columns:.9fr 1.1fr;gap:88px}}
-.specimen .lead{margin-bottom:0}
-.proof{margin:0;background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:34px 34px 28px;font-size:18px;line-height:1.7}
-@media (max-width:520px){.proof{padding:26px 22px 22px}}
-.proof .k{display:block;font:500 13px/1.4 var(--display);letter-spacing:.02em;color:var(--silt);margin:0 0 8px}
-.proof .given{color:var(--snow);margin:0 0 22px}
-.proof .wrote{margin:0;color:var(--mist)}
-.proof mark{background:none;color:var(--snow);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
-.proof .verdict{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line);font:400 14px/1.5 var(--text);color:var(--silt)}
-.proof .verdict b{font:500 14px/1.5 var(--display);color:var(--gold);letter-spacing:.02em}
-
-/* two jobs */
-.pair{display:grid;gap:48px}
-@media (min-width:820px){.pair{grid-template-columns:1fr 1fr;gap:56px}}
-.job{border-top:1px solid var(--gold);padding-top:26px}
-.job .when{font:400 14px/1.4 var(--display);color:var(--gold);margin:0 0 14px}
-.job h3{font-weight:300;font-size:34px;margin-bottom:16px}
-
-/* steps: a real sequence */
-.steps{list-style:none;padding:0;margin:0;display:grid;gap:40px;counter-reset:s}
-@media (min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
-.steps li{counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;font:400 17px/1 var(--display);color:var(--gold);margin-bottom:22px}
-.steps p{margin:0;color:var(--silt)}
-
-/* evidence */
-.evidence{margin:0 0 36px;display:grid}
-.evidence div{display:grid;gap:6px 48px;padding:26px 0;border-top:1px solid var(--line)}
-.evidence div:last-child{border-bottom:1px solid var(--line)}
-@media (min-width:760px){.evidence div{grid-template-columns:17rem 1fr;align-items:baseline}}
-.evidence dt{font:300 26px/1.25 var(--display);color:var(--snow)}
+/* jobs, steps, evidence */
+.two{display:grid;gap:36px}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr;gap:48px}}
+.job{border-top:2px solid var(--ink);padding-top:16px}
+.job .when{font-weight:700;color:var(--red);margin:0 0 6px;font-size:15px}
+.job h3{font-size:30px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:28px;counter-reset:s}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
+.steps li::before{content:counter(s);display:block;font-stretch:112%;font-weight:800;font-size:40px;line-height:1;color:var(--red);margin-bottom:12px}
+.steps p{margin:0}
+.limits{background:var(--panel)}
+.evidence{margin:0 0 24px;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+@media(min-width:820px){.evidence{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.evidence div{background:var(--bg);padding:18px 20px}
+.evidence dt{font-stretch:112%;font-weight:800;font-size:20px;margin-bottom:6px}
 .evidence dd{margin:0}
-.fine{font-size:14px;line-height:1.6;color:var(--silt);max-width:46rem;margin:0}
+.fine{font-size:14px;color:var(--mute);max-width:75ch;margin:0}
+.who{list-style:none;margin:0;padding:0;display:grid;gap:0 48px}
+@media(min-width:760px){.who{grid-template-columns:1fr 1fr}}
+.who li{padding:18px 0;border-top:1px solid var(--line)}
+.who b{display:block;font-stretch:112%;font-size:19px;margin-bottom:2px}
+.who span{color:var(--mute)}
 
-/* audiences */
-.who{list-style:none;margin:0;padding:0;display:grid}
-@media (min-width:760px){.who{grid-template-columns:1fr 1fr;column-gap:56px}}
-.who li{padding:24px 0;border-top:1px solid var(--line)}
-.who b{display:block;font:400 21px/1.3 var(--display);color:var(--snow);margin-bottom:6px}
-.who span{color:var(--silt)}
-
-/* ---------- demo form, back over the landscape ---------- */
-section.ask{position:relative;border-top:0;padding:128px 0;background:var(--night) url(img/delta.jpg) 70% 30%/cover no-repeat}
-.ask::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night) 0%,rgba(22,29,29,.55) 30%,rgba(22,29,29,.7) 100%)}
-.ask .wrap{position:relative}
-.ask-grid{display:grid;gap:40px;align-items:start}
-@media (min-width:960px){.ask-grid{grid-template-columns:.85fr 1.15fr;gap:80px}}
-.ask h2{font-size:clamp(34px,4.6vw,56px)}
-.ask .lead{color:#d6ddda;margin-bottom:18px}
-.panel{background:rgba(22,29,29,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(185,196,194,.22);border-radius:22px;padding:36px}
-@media (max-width:520px){.panel{padding:24px 20px}}
-form{font-size:15px}
-.row{display:grid;gap:18px;margin-bottom:18px}
-@media (min-width:600px){.row.two{grid-template-columns:1fr 1fr}}
-label{display:block;font:500 14px/1.4 var(--display);color:var(--snow);margin-bottom:8px}
-.opt{font-weight:400;color:var(--silt)}
-input,select,textarea{width:100%;font:16px/1.4 var(--text);color:var(--snow);background:rgba(10,14,14,.55);border:1px solid #4a5756;border-radius:12px;padding:13px 14px;appearance:none;-webkit-appearance:none}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b9c4c2' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
-select option{background:var(--deep);color:var(--snow)}
-input::placeholder,textarea::placeholder{color:#7d8987}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:2px solid rgba(201,162,90,.35);outline-offset:0}
+/* form */
+.ask{border-top:8px solid var(--ink)}
+.ask-grid{display:grid;gap:36px;align-items:start}
+@media(min-width:960px){.ask-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px}}
+.row{display:grid;gap:16px;margin-bottom:16px}
+@media(min-width:600px){.row.two-f{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.opt{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;font:16px/1.4 Archivo,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px;padding:10px;min-height:46px}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
 textarea{min-height:110px;resize:vertical}
 .hp{position:absolute;left:-9999px}
-.consent{font-size:13px;color:var(--silt);margin:4px 0 22px}
-.panel .btn{width:100%}
-@media (min-width:600px){.panel .btn{width:auto}}
-.status{margin:16px 0 0;font-weight:500}
-.status.err{color:#f0a08f}
-.done h3{font-weight:300;font-size:32px;margin-bottom:10px}
-.done p{margin:0}
+.consent{font-size:14px;color:var(--mute);margin:4px 0 18px}
+.status{margin:14px 0 0;font-weight:700}
+.status.err{color:var(--red)}
+.done{border-left:6px solid var(--red);padding:6px 0 6px 16px}
 .done:focus{outline:none}
+.done p{margin:0}
 
 /* faq */
-.faq{display:grid;gap:32px}
-@media (min-width:900px){.faq{grid-template-columns:.8fr 1.2fr;gap:80px}}
-details{border-top:1px solid var(--line);padding:22px 0}
+.faq{display:grid;gap:24px}
+@media(min-width:900px){.faq{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}}
+details{border-top:1px solid var(--line);padding:16px 0}
 details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font:400 19px/1.4 var(--display);color:var(--snow);list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:300 26px/1 var(--display);color:var(--gold);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
-details p{margin:14px 0 0;color:var(--silt);max-width:40rem}
-
-footer{padding:44px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--silt)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center}
-footer .mark{font-size:18px}
-footer nav{display:flex;gap:10px 28px;flex-wrap:wrap}
-footer a{color:var(--mist);text-decoration:none}
-footer a:hover{color:var(--gold-hi)}
+summary::after{content:"+";font-weight:800;font-size:22px;line-height:1;color:var(--red)}
+details[open] summary::after{content:"\2212"}
+details p{margin:10px 0 0;color:var(--mute);max-width:65ch}
+footer{font-size:14px;color:var(--mute);border-top:2px solid var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:var(--mute)}
 </style>
 </head>
 <body>
 
-<header class="hero">
+<header class="band top">
   <div class="wrap nav">
-    <a class="mark" href="/"><i aria-hidden="true"></i>dotlet</a>
-    <a class="btn ghost" href="#demo">Request a demo</a>
+    <a class="mark" href="/"><i aria-hidden="true"></i>Dotlet</a>
+    <a class="btn line" href="#demo">Request a demo</a>
   </div>
-  <div class="wrap hero-body">
-    <h1>Did AI learn from your archive?</h1>
-    <p class="lede">Dotlet tests AI models for your published writing, and marks what you publish next so you can prove it later.</p>
-    <div class="ctas">
-      <a class="btn solid" href="#demo">Request a demo</a>
-      <a class="btn ghost" href="#how">See how it works</a>
-    </div>
-  </div>
-  <p class="domain" aria-hidden="true">getdotlet.com</p>
 </header>
 
 <main>
-<section class="first">
-  <div class="wrap specimen">
-    <div>
-      <h2>A model that trained on your words tends to know how they end.</h2>
-      <p class="lead">Dotlet shows a model the start of your passages and checks what comes back. One passage proves little, so we run hundreds, compare them with writing the model can't have seen, and return one verdict with a p-value.</p>
+<section class="band" style="padding-top:clamp(24px,4vw,56px)">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Did an AI model learn from your archive?</h1>
+        <p class="lede">Dotlet tests AI models for your published writing, and marks what you publish next so you can prove it later.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn red" href="#demo">Request a demo</a>
+        <a class="btn line" href="#how">How the test works</a>
+      </div>
     </div>
-    <figure class="proof" aria-label="Example of a Dotlet test on one passage">
-      <p class="given"><span class="k">The model is shown the start of a passage</span>It is a truth universally acknowledged, that a single man in possession of a good fortune,</p>
-      <p class="wrote"><span class="k">It continues. Words matching the original are underlined</span><mark>must be in want of a wife. However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families</mark>&hellip;</p>
-      <p class="verdict"><span>Pride and Prejudice, 1813</span><b>Matches the original</b></p>
-    </figure>
+    <div class="result">
+      <div>
+        <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Example result: one dot per passage. Your passages score well to the right of writing the model cannot have seen."></svg></div>
+        <p class="cap">Example result, for illustration. Each dot is one passage: how much of its real ending the model reproduced.</p>
+      </div>
+      <div class="verdict">
+        <p class="k">Example verdict</p>
+        <p class="big">Strong evidence</p>
+        <div class="stats">
+          <div><span>Passages tested</span><b>40 + 40</b></div>
+          <div><span>p-value</span><b>&lt; 0.001</b></div>
+          <div><span>Your text, average</span><b id="m1">&nbsp;</b></div>
+          <div><span>Controls, average</span><b id="m2">&nbsp;</b></div>
+        </div>
+        <p>The model finishes your passages far more often than writing it can't have seen. Dotlet reports the verdict, the statistics and the passages that made the case.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
+<section class="band limits">
+  <div class="wrap specimen">
+    <div>
+      <h2>One passage, up close</h2>
+      <p>Dotlet shows the model the start of a passage and asks it to continue. Phrases that match the original are marked. One match proves little, so a real test uses hundreds of passages and compares them with matched writing the model can't have seen.</p>
+    </div>
+    <div class="detail">
+      <h3>Shown to the model</h3>
+      <p>It is a truth universally acknowledged, that a single man in possession of a good fortune,</p>
+      <h3>The model's continuation</h3>
+      <p><mark>must be in want of a wife. However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families</mark>&hellip;</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
   <div class="wrap">
     <h2>Two jobs, one toolkit</h2>
-    <p class="lead">Look back at what models have already learned, and get ready for the ones being trained now.</p>
-    <div class="pair">
+    <p class="intro">Look back at what models have already learned, and get ready for the ones being trained now.</p>
+    <div class="two">
       <div class="job">
         <p class="when">For your existing archive</p>
         <h3>Detect</h3>
@@ -219,10 +218,10 @@ footer a:hover{color:var(--gold-hi)}
   </div>
 </section>
 
-<section id="how">
+<section class="band" id="how" style="padding-top:0">
   <div class="wrap">
     <h2>How the test works</h2>
-    <p class="lead">The same three steps for every model, so results are comparable and repeatable.</p>
+    <p class="intro">The same three steps for every model, so results are comparable and repeatable.</p>
     <ol class="steps">
       <li><h3>Sample your writing</h3><p>We cut your articles into short passages and set aside matched writing the model cannot have seen, such as pieces published after its training.</p></li>
       <li><h3>Question the model</h3><p>For each passage we ask the model to continue it, or measure how predictable it finds the text, depending on what access the model allows.</p></li>
@@ -231,10 +230,10 @@ footer a:hover{color:var(--gold-hi)}
   </div>
 </section>
 
-<section>
+<section class="band limits">
   <div class="wrap">
     <h2>We test the test</h2>
-    <p class="lead">A tool like this is only useful if it rarely cries wolf. We measure Dotlet on a model whose training data is public, using passages researchers planted in it.</p>
+    <p class="intro">A tool like this is only useful if it rarely cries wolf. We measure Dotlet on a model whose training data is public, using passages researchers planted in it.</p>
     <dl class="evidence">
       <div><dt>Rare false alarms</dt><dd>A strong verdict fired on 3 of 900 groups of text the model had never seen.</dd></div>
       <div><dt>Matches published research</dt><dd>Our measurements agree with the copyright-traps study (ICML 2024) within 0.03 on 17 of 18 settings.</dd></div>
@@ -244,7 +243,7 @@ footer a:hover{color:var(--gold-hi)}
   </div>
 </section>
 
-<section>
+<section class="band">
   <div class="wrap">
     <h2>Built for people who publish</h2>
     <ul class="who">
@@ -256,26 +255,26 @@ footer a:hover{color:var(--gold-hi)}
   </div>
 </section>
 
-<section class="ask" id="demo">
+<section class="band ask" id="demo">
   <div class="wrap ask-grid">
     <div>
       <h2>Request a demo</h2>
-      <p class="lead">Tell us a little about your organisation. We'll show you Dotlet on writing like yours and answer your questions. We reply within two working days.</p>
-      <p class="lead">Prefer email? Write to <a href="mailto:getdotlet@gmail.com">getdotlet@gmail.com</a>.</p>
+      <p>Tell us a little about your organisation. We'll show you Dotlet on writing like yours and answer your questions. We reply within two working days.</p>
+      <p>Prefer email? Write to <a href="mailto:getdotlet@gmail.com">getdotlet@gmail.com</a>.</p>
     </div>
-    <div class="panel">
+    <div>
       <form name="demo" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company_site" id="demo-form">
         <input type="hidden" name="form-name" value="demo">
         <p class="hp"><label>Leave this empty <input name="company_site" tabindex="-1" autocomplete="off"></label></p>
-        <div class="row two">
+        <div class="row two-f">
           <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         </div>
-        <div class="row two">
+        <div class="row two-f">
           <div><label for="f-org">Organisation</label><input id="f-org" name="organisation" autocomplete="organization" required></div>
           <div><label for="f-role">Your role <span class="opt">(optional)</span></label><input id="f-role" name="role" autocomplete="organization-title"></div>
         </div>
-        <div class="row two">
+        <div class="row two-f">
           <div><label for="f-type">Type of organisation</label>
             <select id="f-type" name="org_type" required>
               <option value="">Choose one</option>
@@ -295,7 +294,7 @@ footer a:hover{color:var(--gold-hi)}
             <textarea id="f-goal" name="goal" placeholder="For example: whether a specific model trained on our 2010 to 2020 archive."></textarea></div>
         </div>
         <p class="consent">We use these details only to reply to you about Dotlet. We don't share them.</p>
-        <button class="btn solid" type="submit">Request a demo</button>
+        <button class="btn red" type="submit">Request a demo</button>
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </form>
       <div class="done" id="done" hidden tabindex="-1">
@@ -306,7 +305,7 @@ footer a:hover{color:var(--gold-hi)}
   </div>
 </section>
 
-<section>
+<section class="band limits">
   <div class="wrap faq">
     <h2>Questions</h2>
     <div>
@@ -319,15 +318,55 @@ footer a:hover{color:var(--gold-hi)}
 </section>
 </main>
 
-<footer>
+<footer class="band" style="padding-block:28px 40px">
   <div class="wrap">
-    <a class="mark" href="/"><i aria-hidden="true"></i>dotlet</a>
-    <nav><a href="mailto:getdotlet@gmail.com">getdotlet@gmail.com</a><a href="#demo">Request a demo</a><span>&copy; 2026 Dotlet</span></nav>
+    <span>&copy; 2026 Dotlet</span>
+    <span><a href="mailto:getdotlet@gmail.com">getdotlet@gmail.com</a> &nbsp; <a href="#demo">Request a demo</a></span>
   </div>
 </footer>
 
 <script>
-// Send the form without leaving the page; without JavaScript it posts normally to /thanks.html.
+{
+/* ---- example result chart (illustrative scores from a seeded random, not real data) */
+let s = 20261212;
+const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+const norm = () => { let u = 0; for (let i = 0; i < 6; i++) u += rnd(); return u / 6; };
+const clamp = v => Math.max(0.01, Math.min(0.99, v));
+const yours = Array.from({length: 40}, () => clamp(0.18 + norm() * 0.75));
+const ctl = Array.from({length: 40}, () => clamp(norm() * 0.42));
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+const pct = v => Math.round(v * 100) + "%";
+document.getElementById("m1").textContent = pct(mean(yours));
+document.getElementById("m2").textContent = pct(mean(ctl));
+const fig = document.getElementById("fig"), svg = document.getElementById("chart");
+function draw() {
+  const W = fig.clientWidth, H = fig.clientHeight, narrow = W < 520;
+  const L = narrow ? 78 : 112, R = 22, T = 18, Bm = 46, r = Math.max(5, Math.min(8, W / 95));
+  const x = v => L + v * (W - L - R);
+  const groups = [[yours, narrow ? "Yours" : "Your text", "var(--red)"], [ctl, "Controls", "var(--ink)"]];
+  const bh = (H - T - Bm) / 2, cy = [T + bh * 0.5, T + bh * 1.5], avail = Math.max(0, bh / 2 - r - 12);
+  let h = "";
+  [0, .25, .5, .75, 1].forEach((t, i) => { if (narrow && i % 2) return; h += `<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H - Bm}" stroke="var(--line)"/><text x="${x(t)}" y="${H - Bm + 20}" text-anchor="middle" font-size="14" fill="var(--mute)">${pct(t)}</text>`; });
+  h += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="14" fill="var(--mute)">share of the real ending reproduced</text>`;
+  groups.forEach(([vals, label, col], gi) => {
+    const y0 = cy[gi], placed = [];
+    h += `<text x="12" y="${y0 + 5}" font-size="15" font-weight="700" fill="${col}">${label}</text>`;
+    h += `<line x1="${L}" x2="${W - R}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-dasharray="2 4"/>`;
+    [...vals].sort((a, b) => a - b).forEach(v => {
+      const px = x(v); let off = 0, k = 0;
+      while (placed.some(q => Math.hypot(q[0] - px, q[1] - (y0 + off)) < 2 * r + 1) && k < 40) { k++; off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (r * 1.15); }
+      placed.push([px, y0 + off]);
+    });
+    const most = Math.max(0, ...placed.map(q => Math.abs(q[1] - y0))), f = most > avail ? avail / most : 1;
+    placed.forEach(([px, py]) => { h += `<circle cx="${px}" cy="${y0 + (py - y0) * f}" r="${r}" fill="${col}" fill-opacity=".8" stroke="var(--bg)" stroke-width="1.5"/>`; });
+    const m = mean(vals), mx = Math.min(Math.max(x(m), L + 40), W - R - 40);
+    h += `<line x1="${x(m)}" x2="${x(m)}" y1="${y0 - bh / 2 + 22}" y2="${y0 + bh / 2 - 6}" stroke="${col}" stroke-width="3"/><text x="${mx}" y="${y0 - bh / 2 + 16}" text-anchor="middle" font-size="14" font-weight="700" fill="${col}">average ${pct(m)}</text>`;
+  });
+  svg.innerHTML = h;
+}
+const ro = new ResizeObserver(draw); ro.observe(fig);
+
+/* ---- send the form without leaving the page; without JavaScript it posts normally to /thanks.html */
 const form = document.getElementById("demo-form"), statusEl = document.getElementById("status");
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -345,6 +384,7 @@ form.addEventListener("submit", async (e) => {
     statusEl.textContent = "Your request didn't send. Check your connection and try again, or email getdotlet@gmail.com.";
   }
 });
+}
 </script>
 </body>
 </html>
