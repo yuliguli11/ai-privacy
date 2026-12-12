@@ -1,0 +1,4 @@
+# Netlify hosting for getdotlet.com: publish the static site in site/ (no build step).
+[build]
+  publish = "site"
+  command = ""
