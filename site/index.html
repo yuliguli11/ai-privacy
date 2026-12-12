@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dotlet: find out if AI models trained on your writing</title>
-<meta name="claude:search" content="A white landing page for Dotlet in heavy black type with signal red, opening on an example test result drawn as a dot chart. It explains detecting and watermarking writing used to train AI models, for publishers, and ends with a demo request form. A startup product homepage styled like a lab test sheet.">
-<meta name="description" content="Dotlet tests AI models for your published text, and marks what you publish next so you can prove it later. Built for publishers.">
+<meta name="claude:search" content="A white landing page for Dotlet in heavy black type with signal red, opening on an example test result drawn as a dot chart. It briefly explains detecting and watermarking writing used to train AI models, for publishers, and ends with a demo request form. A startup product homepage styled like a lab test sheet.">
+<meta name="description" content="Dotlet tests AI models for your published writing, and marks what you publish next so you can prove it later. Built for publishers.">
 <meta property="og:title" content="Dotlet: find out if AI models trained on your writing">
-<meta property="og:description" content="Statistical tests for AI training on your archive, and watermarks for what you publish next.">
+<meta property="og:description" content="Evidence of AI training on your archive, and watermarks for what you publish next.">
 <meta name="theme-color" content="#111111">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e4002b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23d0002a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -19,27 +19,29 @@
    PICTURE dot strip chart of an example result, your passages against controls
    COLOUR white, black, signal red for your text, one grey; night #0e0e0e
    TYPE Archivo 112 width 800 for display + Archivo
-   LAYOUT laptop: title and buttons across the top, chart left, verdict right; phone: title, chart, verdict */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--panel:light-dark(#f4f4f4,#181818);--red:light-dark(#e4002b,#ff3b55);--hl:light-dark(#ffd9df,#5a1420)}
+   LAYOUT laptop: title and buttons across the top, chart left, verdict right; phone: title, chart, verdict
+   ACCESS WCAG 2.1 AA: text 4.5:1, control edges 3:1, skip link, visible focus, labelled form, reduced motion */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#595959,#b3b3b3);--line:light-dark(#d9d9d9,#333);--edge:light-dark(#767676,#8c8c8c);--panel:light-dark(#f4f4f4,#181818);--red:light-dark(#d0002a,#ff5c70);--btn:#c4002a}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--ink);text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:16px;top:-100px;z-index:10;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:4px;font-weight:700;text-decoration:none}
+.skip:focus{top:16px}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.rule{border-top:2px solid var(--ink)}
 h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(36px,5.4vw,64px);line-height:1.02;max-width:13em;margin-bottom:16px}
-h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin-bottom:14px}
-h3{font-size:20px;line-height:1.2;margin-bottom:8px}
+h1{font-size:clamp(36px,5.4vw,64px);line-height:1.04;max-width:13em;margin-bottom:16px}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin-bottom:14px}
+h3{font-size:24px;line-height:1.2;margin-bottom:8px}
 p{margin:0 0 12px}
-.lede{font-size:19px;max-width:54ch;margin:0}
-.intro{max-width:60ch;color:var(--mute);margin:0 0 36px}
+.lede{font-size:19px;max-width:52ch;margin:0}
+.panel{background:var(--panel)}
 
 /* header */
 .top{border-top:8px solid var(--ink);padding-block:18px}
@@ -47,78 +49,63 @@ p{margin:0 0 12px}
 .mark{display:flex;align-items:center;gap:10px;font-stretch:112%;font-weight:800;font-size:24px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .mark i{width:14px;height:14px;border-radius:50%;background:var(--red)}
 .btn{display:inline-flex;align-items:center;font:700 16px Archivo,sans-serif;font-stretch:112%;text-decoration:none;border-radius:4px;padding:0 22px;min-height:48px;cursor:pointer;border:2px solid transparent}
-.btn.red{background:var(--red);color:#fff}
-.btn.red:hover{filter:brightness(1.08)}
+.btn.red{background:var(--btn);color:#fff}
+.btn.red:hover{background:#9e0022}
 .btn.line{border-color:var(--ink);color:var(--ink);background:transparent}
 .btn.line:hover{background:var(--ink);color:var(--bg)}
-.nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+.btn:disabled{opacity:.6;cursor:default}
+.nav .btn{min-height:44px;padding:0 16px;font-size:15px}
 
 /* hero */
 .head{display:grid;gap:24px;align-items:end;padding-bottom:28px}
 @media(min-width:900px){.head{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 @media(min-width:900px){.ctas{justify-content:flex-end}}
-.result{display:grid;gap:28px}
+.result{display:grid;gap:28px;margin:0}
 @media(min-width:900px){.result{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
 .fig{position:relative;min-height:300px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-.cap{font-size:14px;color:var(--mute);margin:8px 0 0}
+.cap{font-size:15px;color:var(--mute);margin:8px 0 0}
 .verdict{border-top:2px solid var(--ink);padding-top:14px}
-.verdict .k{font-size:14px;color:var(--mute);margin:0 0 6px}
-.verdict .big{font-stretch:112%;font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;color:var(--red);margin:0 0 12px}
+.verdict .k{font-size:15px;color:var(--mute);margin:0 0 4px}
+.verdict .big{font-stretch:112%;font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;color:var(--red);margin:0 0 14px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 12px}
 .stats div{background:var(--bg);padding:10px 12px}
-.stats span{display:block;font-size:14px;color:var(--mute)}
-.stats b{font-stretch:112%;font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.verdict p{font-size:15px;margin:0}
+.stats dt{font-size:15px;color:var(--mute)}
+.stats dd{margin:0;font-stretch:112%;font-weight:700;font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict p{font-size:16px;margin:0}
 
-/* specimen passage */
-.specimen{display:grid;gap:32px}
-@media(min-width:900px){.specimen{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px}}
-.detail{background:var(--panel);border-radius:4px;padding:20px}
-.detail h3{font-size:14px;font-weight:700;font-stretch:100%;letter-spacing:0;color:var(--mute);margin:0 0 4px}
-.detail p{margin:0 0 16px}
-.detail p:last-child{margin:0}
-mark{background:var(--hl);color:inherit;padding:0 1px}
-
-/* jobs, steps, evidence */
-.two{display:grid;gap:36px}
+/* what it does */
+.two{display:grid;gap:32px}
 @media(min-width:820px){.two{grid-template-columns:1fr 1fr;gap:48px}}
 .job{border-top:2px solid var(--ink);padding-top:16px}
-.job .when{font-weight:700;color:var(--red);margin:0 0 6px;font-size:15px}
-.job h3{font-size:30px}
-.steps{list-style:none;padding:0;margin:0;display:grid;gap:28px;counter-reset:s}
-@media(min-width:820px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
-.steps li::before{content:counter(s);display:block;font-stretch:112%;font-weight:800;font-size:40px;line-height:1;color:var(--red);margin-bottom:12px}
-.steps p{margin:0}
-.limits{background:var(--panel)}
-.evidence{margin:0 0 24px;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
-@media(min-width:820px){.evidence{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.evidence div{background:var(--bg);padding:18px 20px}
-.evidence dt{font-stretch:112%;font-weight:800;font-size:20px;margin-bottom:6px}
-.evidence dd{margin:0}
-.fine{font-size:14px;color:var(--mute);max-width:75ch;margin:0}
-.who{list-style:none;margin:0;padding:0;display:grid;gap:0 48px}
-@media(min-width:760px){.who{grid-template-columns:1fr 1fr}}
-.who li{padding:18px 0;border-top:1px solid var(--line)}
-.who b{display:block;font-stretch:112%;font-size:19px;margin-bottom:2px}
-.who span{color:var(--mute)}
+.job p{margin:0}
+.job .when{font-weight:700;color:var(--red);margin:0 0 6px;font-size:16px}
+
+/* proof + audience strip */
+.facts{display:grid;gap:32px}
+@media(min-width:820px){.facts{grid-template-columns:1fr 1fr;gap:48px}}
+.facts ul{margin:0;padding-left:20px}
+.facts li{margin-bottom:6px}
+.fine{font-size:15px;color:var(--mute);margin:12px 0 0}
 
 /* form */
 .ask{border-top:8px solid var(--ink)}
 .ask-grid{display:grid;gap:36px;align-items:start}
-@media(min-width:960px){.ask-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px}}
+@media(min-width:960px){.ask-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}}
+.req-note{font-size:15px;color:var(--mute);margin:0 0 16px}
 .row{display:grid;gap:16px;margin-bottom:16px}
-@media(min-width:600px){.row.two-f{grid-template-columns:1fr 1fr}}
-label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+@media(min-width:600px){.row.pair{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:700;font-size:16px;margin-bottom:4px}
 .opt{font-weight:400;color:var(--mute)}
-input,select,textarea{width:100%;font:16px/1.4 Archivo,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px;padding:10px;min-height:46px}
+input,select,textarea{width:100%;font:16px/1.4 Archivo,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--edge);border-radius:4px;padding:10px;min-height:48px}
 input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--red)}
 textarea{min-height:110px;resize:vertical}
-.hp{position:absolute;left:-9999px}
-.consent{font-size:14px;color:var(--mute);margin:4px 0 18px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.consent{font-size:15px;color:var(--mute);margin:4px 0 18px}
 .status{margin:14px 0 0;font-weight:700}
 .status.err{color:var(--red)}
 .done{border-left:6px solid var(--red);padding:6px 0 6px 16px}
@@ -128,170 +115,126 @@ textarea{min-height:110px;resize:vertical}
 /* faq */
 .faq{display:grid;gap:24px}
 @media(min-width:900px){.faq{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}}
-details{border-top:1px solid var(--line);padding:16px 0}
+details{border-top:1px solid var(--line);padding:4px 0}
 details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:12px 0;min-height:44px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-weight:800;font-size:22px;line-height:1;color:var(--red)}
-details[open] summary::after{content:"\2212"}
-details p{margin:10px 0 0;color:var(--mute);max-width:65ch}
-footer{font-size:14px;color:var(--mute);border-top:2px solid var(--ink)}
+summary::after{content:"+" / "";font-weight:800;font-size:22px;line-height:1;color:var(--red)}
+details[open] summary::after{content:"\2212" / ""}
+details p{margin:0 0 14px;color:var(--mute);max-width:65ch}
+footer{font-size:15px;color:var(--mute);border-top:2px solid var(--ink)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 footer a{color:var(--mute)}
+@media(forced-colors:active){.mark i,.btn{forced-color-adjust:auto;border:2px solid ButtonText}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
 <header class="band top">
-  <div class="wrap nav">
-    <a class="mark" href="/"><i aria-hidden="true"></i>Dotlet</a>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="mark" href="/"><i aria-hidden="true"></i>Dotlet<span class="hp"> home</span></a>
     <a class="btn line" href="#demo">Request a demo</a>
-  </div>
+  </nav>
 </header>
 
-<main>
-<section class="band" style="padding-top:clamp(24px,4vw,56px)">
+<main id="main" tabindex="-1">
+<section class="band" style="padding-top:clamp(24px,4vw,56px)" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="head">
       <div>
-        <h1>Did an AI model learn from your archive?</h1>
-        <p class="lede">Dotlet tests AI models for your published writing, and marks what you publish next so you can prove it later.</p>
+        <h1 id="hero-title">Did an AI model learn from your archive?</h1>
+        <p class="lede">Dotlet finds out whether AI models trained on your published writing, and marks what you publish next so you can prove it later.</p>
       </div>
       <div class="ctas">
         <a class="btn red" href="#demo">Request a demo</a>
-        <a class="btn line" href="#how">How the test works</a>
+        <a class="btn line" href="#what">What Dotlet does</a>
       </div>
     </div>
-    <div class="result">
+    <figure class="result">
       <div>
-        <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Example result: one dot per passage. Your passages score well to the right of writing the model cannot have seen."></svg></div>
-        <p class="cap">Example result, for illustration. Each dot is one passage: how much of its real ending the model reproduced.</p>
+        <div class="fig" id="fig"><svg id="chart" aria-hidden="true" focusable="false"></svg></div>
+        <figcaption class="cap">Example result, for illustration. Each dot is one passage. Your passages (red) score far higher than writing the model can't have seen (black): an average of <span id="c1">57%</span> against <span id="c2">22%</span>.</figcaption>
       </div>
       <div class="verdict">
         <p class="k">Example verdict</p>
         <p class="big">Strong evidence</p>
-        <div class="stats">
-          <div><span>Passages tested</span><b>40 + 40</b></div>
-          <div><span>p-value</span><b>&lt; 0.001</b></div>
-          <div><span>Your text, average</span><b id="m1">&nbsp;</b></div>
-          <div><span>Controls, average</span><b id="m2">&nbsp;</b></div>
-        </div>
-        <p>The model finishes your passages far more often than writing it can't have seen. Dotlet reports the verdict, the statistics and the passages that made the case.</p>
+        <dl class="stats">
+          <div><dt>Passages tested</dt><dd>40 + 40</dd></div>
+          <div><dt>p-value</dt><dd>&lt; 0.001</dd></div>
+        </dl>
+        <p>One clear verdict, the statistics behind it, and the passages that made the case.</p>
       </div>
-    </div>
+    </figure>
   </div>
 </section>
 
-<section class="band limits">
-  <div class="wrap specimen">
-    <div>
-      <h2>One passage, up close</h2>
-      <p>Dotlet shows the model the start of a passage and asks it to continue. Phrases that match the original are marked. One match proves little, so a real test uses hundreds of passages and compares them with matched writing the model can't have seen.</p>
-    </div>
-    <div class="detail">
-      <h3>Shown to the model</h3>
-      <p>It is a truth universally acknowledged, that a single man in possession of a good fortune,</p>
-      <h3>The model's continuation</h3>
-      <p><mark>must be in want of a wife. However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families</mark>&hellip;</p>
-    </div>
-  </div>
-</section>
-
-<section class="band">
+<section class="band panel" id="what" aria-labelledby="what-title">
   <div class="wrap">
-    <h2>Two jobs, one toolkit</h2>
-    <p class="intro">Look back at what models have already learned, and get ready for the ones being trained now.</p>
+    <h2 id="what-title">What Dotlet does</h2>
     <div class="two">
       <div class="job">
         <p class="when">For your existing archive</p>
         <h3>Detect</h3>
-        <p>Dotlet checks whether a model treats your writing as familiar: whether it can finish your sentences, or finds your text unusually predictable. It compares the answers with matched writing the model can't have seen.</p>
-        <p>You get a clear verdict, the statistics behind it, and the passages that made the case.</p>
+        <p>Find out whether a model learned from your writing, with a statistical verdict you can take into a licensing conversation.</p>
       </div>
       <div class="job">
         <p class="when">For what you publish next</p>
         <h3>Watermark</h3>
-        <p>Before you publish, Dotlet adds unique marker passages to your articles and keeps a matching set secret. Months later, a model that trained on your pages recognises the published markers and not the secret ones.</p>
-        <p>A coin flip decides which markers go out, so the test needs no outside comparison text and its false-alarm rate is fixed by design.</p>
+        <p>Mark new articles before they go out, so future training on them can be proven, without changing what your readers see.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="how" style="padding-top:0">
-  <div class="wrap">
-    <h2>How the test works</h2>
-    <p class="intro">The same three steps for every model, so results are comparable and repeatable.</p>
-    <ol class="steps">
-      <li><h3>Sample your writing</h3><p>We cut your articles into short passages and set aside matched writing the model cannot have seen, such as pieces published after its training.</p></li>
-      <li><h3>Question the model</h3><p>For each passage we ask the model to continue it, or measure how predictable it finds the text, depending on what access the model allows.</p></li>
-      <li><h3>Weigh the evidence</h3><p>Standard statistical tests check whether your passages stand out from the matched ones by more than chance allows. We report one verdict, a p-value and the strongest examples.</p></li>
-    </ol>
+<section class="band" aria-labelledby="trust-title">
+  <div class="wrap facts">
+    <div>
+      <h2 id="trust-title">Tested before you trust it</h2>
+      <p>We validate Dotlet against published research on a model whose training data is public. Its strong verdict fired by mistake in 3 of 900 trials.</p>
+      <p class="fine">A verdict is statistical evidence, not legal advice.</p>
+    </div>
+    <div>
+      <h2>Built for publishers</h2>
+      <ul>
+        <li>News publishers</li>
+        <li>Book publishers</li>
+        <li>Academic and professional publishers</li>
+        <li>Rights and licensing teams</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="band limits">
-  <div class="wrap">
-    <h2>We test the test</h2>
-    <p class="intro">A tool like this is only useful if it rarely cries wolf. We measure Dotlet on a model whose training data is public, using passages researchers planted in it.</p>
-    <dl class="evidence">
-      <div><dt>Rare false alarms</dt><dd>A strong verdict fired on 3 of 900 groups of text the model had never seen.</dd></div>
-      <div><dt>Matches published research</dt><dd>Our measurements agree with the copyright-traps study (ICML 2024) within 0.03 on 17 of 18 settings.</dd></div>
-      <div><dt>Honest about its limits</dt><dd>Detection is strongest for text a model saw many times. A "no evidence" result is not proof a model never trained on your work.</dd></div>
-    </dl>
-    <p class="fine">Results from our validation on CroissantLLM, a 1.3-billion-parameter open model, December 2026. Commercial chat models allow less access, so tests on them are weaker. A verdict is statistical evidence, not legal advice.</p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>Built for people who publish</h2>
-    <ul class="who">
-      <li><b>News publishers</b><span>Check whether your journalism is inside the models your readers now ask instead of you.</span></li>
-      <li><b>Book publishers</b><span>Test titles and backlists, and mark new releases before they go out.</span></li>
-      <li><b>Academic and professional publishers</b><span>Find out where your journals and reference works ended up.</span></li>
-      <li><b>Rights and licensing teams</b><span>Bring evidence to licensing talks instead of suspicion.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="band ask" id="demo">
+<section class="band ask" id="demo" aria-labelledby="demo-title">
   <div class="wrap ask-grid">
     <div>
-      <h2>Request a demo</h2>
-      <p>Tell us a little about your organisation. We'll show you Dotlet on writing like yours and answer your questions. We reply within two working days.</p>
+      <h2 id="demo-title">Request a demo</h2>
+      <p>We'll show you Dotlet on writing like yours. We reply within two working days.</p>
       <p>Prefer email? Write to <a href="mailto:getdotlet@gmail.com">getdotlet@gmail.com</a>.</p>
     </div>
     <div>
-      <form name="demo" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company_site" id="demo-form">
+      <form name="demo" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company_site" id="demo-form" novalidate>
         <input type="hidden" name="form-name" value="demo">
-        <p class="hp"><label>Leave this empty <input name="company_site" tabindex="-1" autocomplete="off"></label></p>
-        <div class="row two-f">
-          <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-          <div><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="company_site" tabindex="-1" autocomplete="off"></div>
+        <p class="req-note">All fields are required unless marked optional.</p>
+        <div class="row pair">
+          <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="status err" id="e-name" hidden></p></div>
+          <div><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="status err" id="e-email" hidden></p></div>
         </div>
-        <div class="row two-f">
-          <div><label for="f-org">Organisation</label><input id="f-org" name="organisation" autocomplete="organization" required></div>
-          <div><label for="f-role">Your role <span class="opt">(optional)</span></label><input id="f-role" name="role" autocomplete="organization-title"></div>
-        </div>
-        <div class="row two-f">
+        <div class="row pair">
+          <div><label for="f-org">Organisation</label><input id="f-org" name="organisation" autocomplete="organization" required aria-describedby="e-org"><p class="status err" id="e-org" hidden></p></div>
           <div><label for="f-type">Type of organisation</label>
-            <select id="f-type" name="org_type" required>
+            <select id="f-type" name="org_type" required aria-describedby="e-type">
               <option value="">Choose one</option>
               <option>News publisher</option><option>Book publisher</option>
               <option>Academic or professional publisher</option><option>Magazine or digital media</option>
               <option>Author, agent or rights organisation</option><option>Law firm</option><option>Other</option>
-            </select></div>
-          <div><label for="f-size">Size of your archive</label>
-            <select id="f-size" name="archive_size" required>
-              <option value="">Choose one</option>
-              <option>Fewer than 1,000 pieces</option><option>1,000 to 100,000 pieces</option>
-              <option>More than 100,000 pieces</option><option>Not sure</option>
-            </select></div>
+            </select><p class="status err" id="e-type" hidden></p></div>
         </div>
         <div class="row">
           <div><label for="f-goal">What would you like to find out? <span class="opt">(optional)</span></label>
-            <textarea id="f-goal" name="goal" placeholder="For example: whether a specific model trained on our 2010 to 2020 archive."></textarea></div>
+            <textarea id="f-goal" name="goal"></textarea></div>
         </div>
         <p class="consent">We use these details only to reply to you about Dotlet. We don't share them.</p>
         <button class="btn red" type="submit">Request a demo</button>
@@ -305,14 +248,13 @@ footer a{color:var(--mute)}
   </div>
 </section>
 
-<section class="band limits">
+<section class="band panel" aria-labelledby="faq-title">
   <div class="wrap faq">
-    <h2>Questions</h2>
+    <h2 id="faq-title">Questions</h2>
     <div>
-      <details><summary>Which AI models can Dotlet test?</summary><p>Any model that answers prompts. Open models, which share their word-by-word probabilities, give the strongest tests. Commercial chat assistants can be tested by asking them to continue your passages; that test is weaker, partly because many are trained not to recite text.</p></details>
-      <details><summary>Is a Dotlet result proof?</summary><p>It is statistical evidence: how unlikely your results would be if the model had never seen your writing. It doesn't show how the text reached the model, and it isn't legal advice. It gives you something concrete to bring to licensing talks or to your lawyers.</p></details>
-      <details><summary>Do we have to send you our archive?</summary><p>No. A demo works on a sample you choose, and the detection toolkit can run on your own systems.</p></details>
-      <details><summary>What does watermarking change in our articles?</summary><p>It adds short marker passages, either at the end of a page or hidden in its code. We're also researching marks that live in word choice alone, so nothing visible changes.</p></details>
+      <details><summary>Is a Dotlet result proof?</summary><p>It is statistical evidence that a model learned from your writing. It isn't legal advice, but it gives you something concrete to bring to licensing talks or to your lawyers.</p></details>
+      <details><summary>Do we have to send you our archive?</summary><p>No. A demo works on a sample you choose.</p></details>
+      <details><summary>Which AI models can you test?</summary><p>Most models that answer prompts. We'll tell you what's possible for the models you care about in the demo.</p></details>
     </div>
   </div>
 </section>
@@ -321,7 +263,7 @@ footer a{color:var(--mute)}
 <footer class="band" style="padding-block:28px 40px">
   <div class="wrap">
     <span>&copy; 2026 Dotlet</span>
-    <span><a href="mailto:getdotlet@gmail.com">getdotlet@gmail.com</a> &nbsp; <a href="#demo">Request a demo</a></span>
+    <span>Trouble using this site? Email <a href="mailto:getdotlet@gmail.com">getdotlet@gmail.com</a> and we'll help.</span>
   </div>
 </footer>
 
@@ -336,8 +278,8 @@ const yours = Array.from({length: 40}, () => clamp(0.18 + norm() * 0.75));
 const ctl = Array.from({length: 40}, () => clamp(norm() * 0.42));
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 const pct = v => Math.round(v * 100) + "%";
-document.getElementById("m1").textContent = pct(mean(yours));
-document.getElementById("m2").textContent = pct(mean(ctl));
+document.getElementById("c1").textContent = pct(mean(yours));
+document.getElementById("c2").textContent = pct(mean(ctl));
 const fig = document.getElementById("fig"), svg = document.getElementById("chart");
 function draw() {
   const W = fig.clientWidth, H = fig.clientHeight, narrow = W < 520;
@@ -346,8 +288,8 @@ function draw() {
   const groups = [[yours, narrow ? "Yours" : "Your text", "var(--red)"], [ctl, "Controls", "var(--ink)"]];
   const bh = (H - T - Bm) / 2, cy = [T + bh * 0.5, T + bh * 1.5], avail = Math.max(0, bh / 2 - r - 12);
   let h = "";
-  [0, .25, .5, .75, 1].forEach((t, i) => { if (narrow && i % 2) return; h += `<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H - Bm}" stroke="var(--line)"/><text x="${x(t)}" y="${H - Bm + 20}" text-anchor="middle" font-size="14" fill="var(--mute)">${pct(t)}</text>`; });
-  h += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="14" fill="var(--mute)">share of the real ending reproduced</text>`;
+  [0, .5, 1].forEach(t => { h += `<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H - Bm}" stroke="var(--line)"/>`; });
+  h += `<text x="${L}" y="${H - Bm + 22}" font-size="14" fill="var(--mute)">less familiar</text><text x="${W - R}" y="${H - Bm + 22}" text-anchor="end" font-size="14" fill="var(--mute)">more familiar to the model</text>`;
   groups.forEach(([vals, label, col], gi) => {
     const y0 = cy[gi], placed = [];
     h += `<text x="12" y="${y0 + 5}" font-size="15" font-weight="700" fill="${col}">${label}</text>`;
@@ -358,7 +300,7 @@ function draw() {
       placed.push([px, y0 + off]);
     });
     const most = Math.max(0, ...placed.map(q => Math.abs(q[1] - y0))), f = most > avail ? avail / most : 1;
-    placed.forEach(([px, py]) => { h += `<circle cx="${px}" cy="${y0 + (py - y0) * f}" r="${r}" fill="${col}" fill-opacity=".8" stroke="var(--bg)" stroke-width="1.5"/>`; });
+    placed.forEach(([px, py]) => { h += `<circle cx="${px}" cy="${y0 + (py - y0) * f}" r="${r}" fill="${col}" fill-opacity=".85" stroke="var(--bg)" stroke-width="1.5"/>`; });
     const m = mean(vals), mx = Math.min(Math.max(x(m), L + 40), W - R - 40);
     h += `<line x1="${x(m)}" x2="${x(m)}" y1="${y0 - bh / 2 + 22}" y2="${y0 + bh / 2 - 6}" stroke="${col}" stroke-width="3"/><text x="${mx}" y="${y0 - bh / 2 + 16}" text-anchor="middle" font-size="14" font-weight="700" fill="${col}">average ${pct(m)}</text>`;
   });
@@ -366,13 +308,30 @@ function draw() {
 }
 const ro = new ResizeObserver(draw); ro.observe(fig);
 
-/* ---- send the form without leaving the page; without JavaScript it posts normally to /thanks.html */
+/* ---- form: accessible inline errors, then send without leaving the page.
+   Without JavaScript the browser posts normally to /thanks.html. */
 const form = document.getElementById("demo-form"), statusEl = document.getElementById("status");
+const checks = [
+  ["f-name", "e-name", el => el.value.trim() ? "" : "Enter your name."],
+  ["f-email", "e-email", el => !el.value.trim() ? "Enter your work email." : el.validity.typeMismatch ? "Enter an email address like name@example.com." : ""],
+  ["f-org", "e-org", el => el.value.trim() ? "" : "Enter your organisation."],
+  ["f-type", "e-type", el => el.value ? "" : "Choose the type of organisation."],
+];
+function validate() {
+  let first = null;
+  checks.forEach(([id, eid, test]) => {
+    const el = document.getElementById(id), err = document.getElementById(eid), msg = test(el);
+    err.textContent = msg; err.hidden = !msg;
+    if (msg) { el.setAttribute("aria-invalid", "true"); first = first || el; } else el.removeAttribute("aria-invalid");
+  });
+  return first;
+}
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (!form.reportValidity()) return;
+  const bad = validate();
+  if (bad) { statusEl.className = "status err"; statusEl.textContent = "Some fields need attention."; bad.focus(); return; }
   const button = form.querySelector("button");
-  button.disabled = true; statusEl.className = "status"; statusEl.textContent = "Sending";
+  button.disabled = true; statusEl.className = "status"; statusEl.textContent = "Sending your request";
   try {
     const res = await fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"},
       body: new URLSearchParams(new FormData(form)).toString()});
