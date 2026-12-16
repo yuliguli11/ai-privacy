@@ -6,7 +6,7 @@
  * Copy the Web app URL (ends in /exec) into the form's action in site/index.html.
  */
 const SHEET_NAME = 'Requests';
-const HEADERS = ['Received', 'Name', 'Email', 'Organisation', 'Type of organisation', 'What they want to find out'];
+const HEADERS = ['Received', 'Name', 'Email', 'Organization', 'Type of organization', 'What they want to find out'];
 const NOTIFY = true; // set to false to stop the email for each request
 
 function doPost(e) {
@@ -33,7 +33,7 @@ function doPost(e) {
     MailApp.sendEmail(
       'getdotlet@gmail.com',
       'New Dotlet demo request: ' + row[3],
-      'Name: ' + row[1] + '\nEmail: ' + row[2] + '\nOrganisation: ' + row[3] +
+      'Name: ' + row[1] + '\nEmail: ' + row[2] + '\nOrganization: ' + row[3] +
       '\nType: ' + row[4] + '\n\nWhat they want to find out:\n' + (row[5] || '(left blank)') +
       '\n\nAll requests: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
     );

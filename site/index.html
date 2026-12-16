@@ -224,13 +224,13 @@ footer a{color:var(--mute)}
           <div><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="status err" id="e-email" hidden></p></div>
         </div>
         <div class="row pair">
-          <div><label for="f-org">Organisation</label><input id="f-org" name="organisation" autocomplete="organization" required aria-describedby="e-org"><p class="status err" id="e-org" hidden></p></div>
-          <div><label for="f-type">Type of organisation</label>
+          <div><label for="f-org">Organization</label><input id="f-org" name="organisation" autocomplete="organization" required aria-describedby="e-org"><p class="status err" id="e-org" hidden></p></div>
+          <div><label for="f-type">Type of organization</label>
             <select id="f-type" name="org_type" required aria-describedby="e-type">
               <option value="">Choose one</option>
               <option>News publisher</option><option>Book publisher</option>
               <option>Academic or professional publisher</option><option>Magazine or digital media</option>
-              <option>Author, agent or rights organisation</option><option>Law firm</option><option>Other</option>
+              <option>Author, agent or rights organization</option><option>Law firm</option><option>Other</option>
             </select><p class="status err" id="e-type" hidden></p></div>
         </div>
         <div class="row">
@@ -315,8 +315,8 @@ const form = document.getElementById("demo-form"), statusEl = document.getElemen
 const checks = [
   ["f-name", "e-name", el => el.value.trim() ? "" : "Enter your name."],
   ["f-email", "e-email", el => !el.value.trim() ? "Enter your work email." : el.validity.typeMismatch ? "Enter an email address like name@example.com." : ""],
-  ["f-org", "e-org", el => el.value.trim() ? "" : "Enter your organisation."],
-  ["f-type", "e-type", el => el.value ? "" : "Choose the type of organisation."],
+  ["f-org", "e-org", el => el.value.trim() ? "" : "Enter your organization."],
+  ["f-type", "e-type", el => el.value ? "" : "Choose the type of organization."],
 ];
 function validate() {
   let first = null;
