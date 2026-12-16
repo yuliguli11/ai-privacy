@@ -31,7 +31,7 @@ function doPost(e) {
 
   if (NOTIFY) {
     MailApp.sendEmail(
-      Session.getEffectiveUser().getEmail(),
+      'getdotlet@gmail.com',
       'New Dotlet demo request: ' + row[3],
       'Name: ' + row[1] + '\nEmail: ' + row[2] + '\nOrganisation: ' + row[3] +
       '\nType: ' + row[4] + '\n\nWhat they want to find out:\n' + (row[5] || '(left blank)') +
