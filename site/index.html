@@ -216,9 +216,9 @@ footer a{color:var(--mute)}
       <p>Prefer email? Write to <a href="mailto:getdotlet@gmail.com">getdotlet@gmail.com</a>.</p>
     </div>
     <div>
-      <form name="demo" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company_site" id="demo-form" novalidate>
-        <input type="hidden" name="form-name" value="demo">
-        <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="company_site" tabindex="-1" autocomplete="off"></div>
+      <form method="POST" action="https://formspree.io/f/FORMSPREE_ID" id="demo-form" novalidate>
+        <input type="hidden" name="_subject" value="New Dotlet demo request">
+        <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <p class="req-note">All fields are required unless marked optional.</p>
         <div class="row pair">
           <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="status err" id="e-name" hidden></p></div>
@@ -311,7 +311,7 @@ function draw() {
 const ro = new ResizeObserver(draw); ro.observe(fig);
 
 /* ---- form: accessible inline errors, then send without leaving the page.
-   Without JavaScript the browser posts normally to /thanks.html. */
+   Without JavaScript the browser posts straight to Formspree. */
 const form = document.getElementById("demo-form"), statusEl = document.getElementById("status");
 const checks = [
   ["f-name", "e-name", el => el.value.trim() ? "" : "Enter your name."],
@@ -335,8 +335,7 @@ form.addEventListener("submit", async (e) => {
   const button = form.querySelector("button");
   button.disabled = true; statusEl.className = "status"; statusEl.textContent = "Sending your request";
   try {
-    const res = await fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"},
-      body: new URLSearchParams(new FormData(form)).toString()});
+    const res = await fetch(form.action, {method: "POST", headers: {"Accept": "application/json"}, body: new FormData(form)});
     if (!res.ok) throw new Error(res.status);
     form.hidden = true;
     const done = document.getElementById("done"); done.hidden = false; done.focus();
